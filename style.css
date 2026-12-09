@@ -12,6 +12,14 @@
   --font-display: "Fraunces", serif;
   --font-body: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
+
+  /* Native chrome -- scrollbars, the sliders on the models page, focus
+     rings on form controls -- follows the theme instead of staying light. */
+  color-scheme: light;
+
+  /* Fraunces carries an optical-size axis. Letting the browser drive it
+     keeps the display face from thinning out at letterhead sizes. */
+  font-optical-sizing: auto;
 }
 
 :root[data-theme="dark"]{
@@ -23,11 +31,12 @@
   --accent-alt: #E2694F;
   --accent-wash: rgba(73, 176, 146, 0.13);
   --line: #26302A;
+  color-scheme: dark;
 }
 
 *{ box-sizing: border-box; }
 
-html{ scroll-behavior: smooth; }
+html{ scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
@@ -44,10 +53,22 @@ body{
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-.mono{ font-family: var(--font-mono); }
+.mono{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 a{ color: var(--accent); text-decoration-color: var(--line); text-underline-offset: 3px; }
 a:hover{ text-decoration-color: currentColor; }
+/* Buttons and chips already had a focus ring; plain links did not, which
+   left the contact row and every project link invisible to a keyboard. */
+a:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection{ background: var(--accent); color: var(--paper); }
+
+/* A jumped-to section should not sit flush against the viewport edge. */
+[id]{ scroll-margin-top: 28px; }
 
 /* ---------- Skip link ---------- */
 .skip-link{
@@ -314,14 +335,8 @@ a:hover{ text-decoration-color: currentColor; }
 .langs__level{ font-size: 0.78rem; color: var(--ink-soft); }
 
 /* ---------- Skills ---------- */
-.skills{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-.skill__row{
-  --delay: 0s;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "name pct" "track track";
-  gap: 6px 10px;
-}
+.skills{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 17px; }
+.skill__row{ --delay: 0s; }
 .js .skill__row{
   opacity: 0;
   transform: translateY(6px);
@@ -334,30 +349,8 @@ a:hover{ text-decoration-color: currentColor; }
 .skill__row:nth-child(4){ --delay: 0.21s; }
 .skill__row:nth-child(5){ --delay: 0.28s; }
 .skill__row:nth-child(6){ --delay: 0.35s; }
-.skill__name{ grid-area: name; font-size: 0.88rem; font-weight: 500; }
-.skill__note{ display: block; font-size: 0.72rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
-.skill__track{
-  display: block;
-  grid-area: track;
-  height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.skill__fill{
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 1s cubic-bezier(.2,.7,.3,1);
-}
-.skill__pct{
-  grid-area: pct;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  align-self: start;
-}
+.skill__name{ display: block; font-size: 0.88rem; font-weight: 500; }
+.skill__note{ display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 3px; }
 
 /* ---------- Timeline ---------- */
 .timeline{
@@ -388,10 +381,11 @@ a:hover{ text-decoration-color: currentColor; }
   position: absolute;
   left: -4.5px;
   top: 6px;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--paper);
+  border: 2px solid var(--accent);
 }
 .timeline__period{
   font-family: var(--font-mono);
@@ -781,7 +775,9 @@ a:hover{ text-decoration-color: currentColor; }
   --delay: 0s;
   border-top: 1px solid var(--line);
   padding-top: 16px;
+  transition: border-color 0.25s ease;
 }
+.skill-card:hover{ border-color: var(--accent); }
 .js .skill-card{
   opacity: 0;
   transform: translateY(6px);
@@ -791,6 +787,9 @@ a:hover{ text-decoration-color: currentColor; }
 .skill-card:nth-child(2){ --delay: 0.07s; }
 .skill-card:nth-child(3){ --delay: 0.14s; }
 .skill-card:nth-child(4){ --delay: 0.21s; }
+.skill-card:nth-child(5){ --delay: 0.28s; }
+.skill-card:nth-child(6){ --delay: 0.35s; }
+.skill-card:nth-child(7){ --delay: 0.42s; }
 .skill-card__name{ margin: 0 0 8px; font-size: 0.98rem; font-weight: 600; }
 .skill-card__summary{ margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
 .skill-card__evidence{ margin-top: 14px; }
@@ -914,164 +913,6 @@ a:hover{ text-decoration-color: currentColor; }
 }
 
 /* ---------- Print / save as PDF ---------- */
-/* ---------- Beyond the CV ---------- */
-
-/* Three interests, three columns: the grouping is the point, so it
-   should not break into a 2 + 1 row with a hole in it. */
-.interest-grid{ grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
-.pick-grid{ grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); }
-.pick{
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-}
-.js .pick{
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.js .pick.is-visible{ opacity: 1; transform: translateY(0); }
-.pick__label{
-  display: block;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
-.pick__title{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.05rem;
-  margin: 0 0 4px;
-  line-height: 1.2;
-}
-.pick__meta{ margin: 0 0 10px; font-size: 0.75rem; color: var(--ink-soft); }
-.pick__note{ margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
-
-.interest__list{ margin-top: 14px; }
-
-.work-list{ list-style: none; margin: 0; padding: 0; }
-.work + .work{
-  margin-top: 26px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-}
-.js .work{
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.js .work.is-visible{ opacity: 1; transform: translateY(0); }
-.work__claim{ margin: 0 0 7px; font-weight: 600; font-size: 1rem; }
-.work__detail{ margin: 0; color: var(--ink-soft); max-width: 68ch; }
-.work__link{ margin-top: 12px; }
-
-.mbti__head{
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.mbti__type{
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  background: var(--accent-wash);
-  border-radius: var(--radius);
-  padding: 4px 11px;
-}
-.mbti__name{ color: var(--ink-soft); font-size: 0.92rem; }
-
-.mbti__axes{ list-style: none; margin: 0; padding: 0; }
-.mbti__axis{ padding: 0 0 22px; }
-.js .mbti__axis{
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.js .mbti__axis.is-visible{ opacity: 1; }
-
-.mbti__value{
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  margin: 0 0 9px;
-  font-size: 0.95rem;
-}
-.mbti__letter{ font-size: 0.74rem; color: var(--accent); }
-.mbti__pct{ font-weight: 500; color: var(--ink); }
-.mbti__mine{ color: var(--ink); font-weight: 500; }
-
-/* A spectrum between two labelled poles, not a meter. 50% is no
-   preference, so the bar grows out of the centre and its length is how
-   far the answer leans. The named trait is on the left and the marker
-   sits at (100 - pct), so a stronger score pulls the marker toward its
-   own trait, which is the direction the questionnaire draws it. */
-.mbti__track{
-  display: block;
-  position: relative;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--line);
-}
-.mbti__mid{
-  display: block;
-  position: absolute;
-  top: -5px;
-  bottom: -5px;
-  left: 50%;
-  width: 1px;
-  background: var(--ink-soft);
-  opacity: 0.55;
-}
-.mbti__fill{
-  display: block;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 3px;
-  background: var(--accent);
-}
-.mbti__dot{
-  display: block;
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin-left: -5.5px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--paper);
-  transform: translateY(-50%);
-}
-.mbti__poles{
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 8px 0 0;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-}
-
-.mbti__note{
-  margin: 24px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-  max-width: 68ch;
-}
-
-@media (max-width: 620px){
-  .mbti__axis{
-    grid-template-columns: 22px 1fr;
-    row-gap: 4px;
-  }
-  .mbti__track{ grid-column: 2; }
-  .mbti__other{ grid-column: 2; }
-}
-
 @media print{
   /* Always print on light paper, whatever the on-screen theme is. */
   :root, :root[data-theme="dark"]{
@@ -1105,9 +946,6 @@ a:hover{ text-decoration-color: currentColor; }
   .js .timeline__item,
   .js .project,
   .js .skill-card,
-  .js .work,
-  .js .pick,
-  .js .mbti__axis,
   .js .skill__row{
     opacity: 1 !important;
     transform: none !important;
@@ -1115,7 +953,7 @@ a:hover{ text-decoration-color: currentColor; }
 
   /* Keep the teal skill fills rather than letting the browser drop
      backgrounds to save ink. */
-  .skill__track, .skill__fill, .timeline__marker{
+  .timeline__marker{
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

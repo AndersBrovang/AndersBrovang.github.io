@@ -4,11 +4,19 @@
 // index.html.
 // ---------------------------------------------------------------
 
+// No self-assigned percentages. A number I gave myself is not evidence,
+// and the skills page says so out loud -- so the sidebar says what each
+// skill is actually for and lets the projects page carry the proof.
+// The date the site last actually changed. Set by hand when publishing:
+// a computed date would read the visitor's own clock, so the footer
+// would claim "today" however stale the page had become.
+const LAST_UPDATED = "09/12/2026";
+
 const SKILLS = [
-  { name: "Python", level: 65, note: "pandas, data cleaning/reconciliation" },
-  { name: "Excel", level: 85, note: "formulas, pivot tables, audits" },
-  { name: "Data analysis", level: 75, note: "reconciliation, QA checks" },
-  { name: "Risk management", level: 70, note: "procurement risk, safety checks" },
+  { name: "Python", note: "pandas, data cleaning and reconciliation" },
+  { name: "Excel", note: "formulas, pivot tables, audits" },
+  { name: "Data analysis", note: "reconciliation, QA checks" },
+  { name: "Risk management", note: "procurement risk, safety checks" },
 ];
 
 const EXPERIENCE = [
@@ -75,19 +83,39 @@ const EDUCATION = [
 // The CV page ignores it and just takes the first few.
 const PROJECTS = [
   {
+    group: "microstructure",
+    title: "Limit Order Book",
+    tag: "Matching engine",
+    desc: "The mechanism that sets prices in essentially every modern equity, futures and crypto market, built from scratch with no dependencies. A price-time priority matching engine that holds limit and market orders, matches them and cancels them, plus the microstructure measurements that make its output mean something: spread, microprice, depth imbalance and VWAP.",
+    link: "https://github.com/AndersBrovang/limit-order-book",
+    linkLabel: "View on GitHub",
+    detail: {
+      stack: ["Python", "pytest", "GitHub Actions"],
+      points: [
+        "Each side of the book keeps two indexes: a dict from price to a FIFO queue of the orders resting there, and a binary heap of live prices. The queue gives time priority in O(1) at both ends, and the heap makes the best quote O(1) to read and O(log n) to maintain. One sorted list of prices would pay O(n) per insertion, and iterating prices in order is not the hot path \u2014 \"give me the extreme price, cheaply\" is.",
+        "Prices are integer ticks, not floats. Exchanges quote on a discrete grid, so integers are the honest model rather than an approximation of one, and 0.1 + 0.2 != 0.3 in binary floating point \u2014 which inside a matching loop means fills that should never have happened. A float price raises TypeError.",
+        "Trades print at the resting order\u2019s price, so price improvement goes to whoever crossed the spread rather than to the book. Getting that backwards is the classic matching-engine bug: it quietly invents revenue that does not exist.",
+        "203 tests. Past the unit cases, randomised order flows assert the invariants a venue can never violate: the book is never crossed, every unit filled is filled exactly twice, no fully filled order is still resting, and no trade prints outside the taker\u2019s limit price.",
+        "Market impact is not assumed anywhere in the code \u2014 it falls out of the mechanism. Send 1,500 units into four levels of visible depth and the order walks up the book paying progressively worse prices, which is the whole reason execution algorithms slice large orders over time.",
+        "Cancellation is O(k) within its price level. Real venues cancel the large majority of orders they send, so the fix \u2014 an intrusive linked-list node per order \u2014 is written into the roadmap rather than papered over. The agent-based simulation layer is the next piece of work.",
+      ],
+    },
+  },
+  {
     group: "finance",
     title: "Financial Modelling Dashboard",
     tag: "Streamlit",
-    desc: "Three financial models in one Streamlit app: a loan amortization schedule, a DCF valuation with terminal value, and a three-statement model linking income statement, cash flow and balance sheet. Each model runs either from typed assumptions or an uploaded CSV or Excel file, compares multiple scenarios side by side, and exports the full schedule as CSV.",
+    desc: "A Streamlit app for loan and investment amortization. It builds the full period-by-period schedule from typed assumptions or an uploaded CSV or Excel file, splits every payment into interest and principal, charts the balance down to zero, and exports the schedule as CSV. Upload several loans and it compares their payments, total interest and payoff times side by side. A DCF valuation is the next model going in.",
     link: "https://github.com/AndersBrovang/financial-modelling-dashboard",
     linkLabel: "View on GitHub",
     detail: {
-      stack: ["Python", "Streamlit", "pandas", "numpy-financial", "Plotly", "openpyxl"],
+      stack: ["Python", "Streamlit", "pandas", "numpy-financial", "openpyxl"],
       points: [
-        "The amortization model builds a period-by-period schedule, splits every payment into interest and principal, and charts the remaining balance over the full term.",
-        "The DCF model projects cash flows at a growth rate, discounts each year back to present value, and breaks the valuation down year by year rather than reporting a single number.",
-        "The three-statement model takes revenue and debt assumptions and links them through to cash, PP&E, debt and equity, so the balance sheet moves when the assumptions do.",
-        "Every model accepts an uploaded CSV or Excel file to run several scenarios at once, and exports its full schedule back out as CSV. Sample files are committed so it runs without any setup.",
+        "The payment comes from numpy-financial's pmt, then the schedule is built forward period by period: interest accrues on the running balance, principal is whatever the payment leaves over, and the balance falls by that amount.",
+        "The headline numbers are read off the finished schedule rather than from a separate formula \u2014 total interest, total paid and payoff time \u2014 so they cannot silently disagree with the table underneath them.",
+        "Two charts: the balance over the full term, and interest against principal per payment. The second is the one worth looking at, because it shows how long it takes before most of a payment is buying down the loan rather than paying for it.",
+        "Upload a CSV or Excel file of loans and it runs every row, summarises payment, total interest and payoff time for each, and overlays all their balances on one chart. A sample file is committed so it runs with no setup.",
+        "The DCF and three-statement models are not written yet. The repo README tracks which of the three are done, and this description follows it rather than running ahead of it.",
       ],
     },
   },
@@ -172,6 +200,7 @@ const SKILL_GROUPS = [
         summary:
           "My main language. Used daily at work for cleaning and reconciling inventory data, and for every data or finance tool I build outside it.",
         evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
           { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
           { label: "Stock EDA Dashboard", url: "https://github.com/AndersBrovang/Aktie-Dashboard" },
           { label: "Simple Linear Regression", url: "https://github.com/AndersBrovang/slr" },
@@ -238,14 +267,42 @@ const SKILL_GROUPS = [
     ],
   },
   {
+    name: "Systems and testing",
+    skills: [
+      {
+        name: "Data structures and complexity",
+        summary:
+          "Choosing a structure from the access pattern rather than by habit: heaps where the extreme element is what you need, FIFO queues where arrival order is the rule, and lazy deletion where removing eagerly would cost more than tolerating stale entries.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
+      {
+        name: "Testing and CI",
+        summary:
+          "pytest, and randomised testing where unit cases run out: asserting the properties that must hold after any sequence of inputs, not just the cases I thought of. Run on every push against three Python versions.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
+    ],
+  },
+  {
     name: "Financial modelling",
     skills: [
       {
+        name: "Market microstructure",
+        summary:
+          "Where prices actually come from: price-time priority, the spread as the cost of immediacy, order book imbalance, and why a large order moves the price it is trying to trade at. Learned by building the matching engine rather than reading about it.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
+      {
         name: "DCF valuation",
         summary:
-          "Projecting cash flows, discounting them back to present value, and handling terminal value. Built as a model rather than a spreadsheet formula.",
+          "Projecting cash flows, discounting them back to present value, and reading the result year by year rather than as a single number. The interactive version on this site is the one I have actually built; the Python model is in progress.",
         evidence: [
-          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
           { label: "Live model", url: "models.html" },
         ],
       },
@@ -260,10 +317,8 @@ const SKILL_GROUPS = [
       {
         name: "Three-statement modelling",
         summary:
-          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together.",
-        evidence: [
-          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
-        ],
+          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together. I understand the structure from coursework, but I have not built one yet, so there is nothing here to point you at.",
+        evidence: [],
       },
     ],
   },
@@ -316,104 +371,14 @@ const SKILL_GROUPS = [
 // Rendering
 // ---------------------------------------------------------------
 
-// ---------------------------------------------------------------
-// Beyond the CV
-// ---------------------------------------------------------------
-
-const INTERESTS = [
-  {
-    name: "Knowledge",
-    note: "What I read about and build with when nobody is asking me to.",
-    items: ["AI", "Machine learning", "Finance"],
-  },
-  {
-    name: "Sport",
-    note: "Team sport for the people, the gym for the discipline of showing up.",
-    items: ["Football", "Basketball", "Hypertrophy training"],
-  },
-  {
-    name: "Creative",
-    note: "Where I go when I have been looking at a spreadsheet for too long.",
-    items: ["Film", "Music", "Art"],
-  },
-];
-
-// Three named picks beat three category words: "Film, Music, Art" is a
-// list, a named film is a conversation.
-const PICKS = [
-  {
-    label: "Film",
-    title: "The Prestige",
-    meta: "Christopher Nolan, 2006",
-    note: "A film built like the trick it is about. The second watch is a different film from the first.",
-  },
-  {
-    label: "Album",
-    title: "UTOPIA",
-    meta: "Travis Scott, 2023",
-    note: "Dense, maximalist and meant to be loud. What I put on when I want to disappear into a task.",
-  },
-  {
-    label: "Art",
-    title: "The Starry Night",
-    meta: "Vincent van Gogh, 1889",
-    note: "Turbulence painted as something calm to look at. I have never got bored of it.",
-  },
-];
-
-// Statements about how I work, each tied to something on this site that
-// actually happened. A trait with no example behind it is just a word.
-const WORKING_STYLE = [
-  {
-    claim: "I would rather be right than fast.",
-    detail:
-      "At the Capital Region I verify equipment records, document risk assessments and complete safety checks before anything is signed off. Where a mistake has consequences, checking twice is the job rather than an overhead.",
-  },
-  {
-    claim: "If a task repeats, I build the tool.",
-    detail:
-      "There was no consolidated view of load and risk across the hospital's equipment carts, so I built a Streamlit dashboard that replaced the manual spreadsheet work instead of doing the spreadsheet faster.",
-  },
-  {
-    claim: "I say when something is outside what I know.",
-    detail:
-      "I have taken whole sections off my own CV because I could not defend every line of them. A short list I can stand behind is worth more to an employer than a long one I cannot.",
-  },
-];
-
-// Self-reported, and presented as such. The percentages are the ones
-// the questionnaire itself reports; they are not a measurement of
-// anything, which is what the note below says out loud.
-//
-// `pct` is read the way the test states it: 66 means 66 of 100 toward
-// `mine`, so 50 is no preference either way. `mine` is drawn on the
-// left, which puts the marker at (100 - pct) along the track: the
-// stronger the score, the closer the marker sits to its own trait.
-// 100% would land exactly on the pole.
-const MBTI = {
-  type: "INTJ-A",
-  name: "Architect",
-  source: { label: "16personalities", url: "https://www.16personalities.com/intj-personality" },
-  note:
-    "Self-reported, and the same result every time I have taken it. The percentages are what the questionnaire reports, not a measurement of anything. I show it because people ask, not because it proves something: this family of test is not a validated predictor of job performance, and I would not want to be hired on one. The section above is the part I would actually stand behind.",
-  axes: [
-    { letter: "I", mine: "Introverted", other: "Extraverted", pct: 66 },
-    { letter: "N", mine: "Intuitive", other: "Observant", pct: 71 },
-    { letter: "T", mine: "Thinking", other: "Feeling", pct: 79 },
-    { letter: "J", mine: "Judging", other: "Prospecting", pct: 72 },
-    { letter: "A", mine: "Assertive", other: "Turbulent", pct: 67 },
-  ],
-};
-
 function renderSkills() {
   const list = document.getElementById("skills-list");
   if (!list) return;
   list.innerHTML = SKILLS.map(
     (s) => `
-    <li class="skill__row reveal" data-level="${s.level}">
-      <span class="skill__name">${s.name}<br><span class="skill__note">${s.note}</span></span>
-      <span class="skill__track"><span class="skill__fill"></span></span>
-      <span class="skill__pct mono">${s.level}%</span>
+    <li class="skill__row reveal">
+      <span class="skill__name">${s.name}</span>
+      <span class="skill__note">${s.note}</span>
     </li>`
   ).join("");
 }
@@ -559,90 +524,6 @@ function renderSkillGroups() {
       </div>
     </section>`
   ).join("");
-}
-
-function renderInterests() {
-  const list = document.getElementById("interests");
-  if (!list) return;
-  list.innerHTML = INTERESTS.map(
-    (group) => `
-    <article class="skill-card reveal">
-      <h3 class="skill-card__name">${group.name}</h3>
-      <p class="skill-card__summary">${group.note}</p>
-      <ul class="courses__list interest__list">
-        ${group.items
-          .map((item) => `<li><span class="course">${item}</span></li>`)
-          .join("")}
-      </ul>
-    </article>`
-  ).join("");
-}
-
-function renderPicks() {
-  const list = document.getElementById("picks");
-  if (!list) return;
-  list.innerHTML = PICKS.map(
-    (pick) => `
-    <article class="pick reveal">
-      <span class="pick__label">${pick.label}</span>
-      <h3 class="pick__title">${pick.title}</h3>
-      <p class="pick__meta mono">${pick.meta}</p>
-      <p class="pick__note">${pick.note}</p>
-    </article>`
-  ).join("");
-}
-
-function renderWorkingStyle() {
-  const list = document.getElementById("working-style");
-  if (!list) return;
-  list.innerHTML = WORKING_STYLE.map(
-    (item) => `
-    <li class="work reveal">
-      <p class="work__claim">${item.claim}</p>
-      <p class="work__detail">${item.detail}</p>
-      ${
-        item.link
-          ? `<a class="course course--link work__link" href="${item.link.url}">${item.link.label}</a>`
-          : ""
-      }
-    </li>`
-  ).join("");
-}
-
-function renderMbti() {
-  const host = document.getElementById("mbti");
-  if (!host) return;
-  host.innerHTML = `
-    <div class="mbti__head">
-      <span class="mbti__type mono">${MBTI.type}</span>
-      <span class="mbti__name">${MBTI.name}</span>
-      <a class="course course--link" href="${MBTI.source.url}" target="_blank" rel="noopener">${MBTI.source.label}</a>
-    </div>
-    <ul class="mbti__axes">
-      ${MBTI.axes
-        .map((axis) => {
-          const marker = 100 - axis.pct; // distance from its own pole
-          return `
-        <li class="mbti__axis reveal">
-          <p class="mbti__value">
-            <span class="mbti__letter mono" aria-hidden="true">${axis.letter}</span>
-            <span class="mbti__pct mono">${axis.pct}%</span>
-            <span class="mbti__mine">${axis.mine}</span>
-          </p>
-          <span class="mbti__track">
-            <span class="mbti__mid" aria-hidden="true"></span>
-            <span class="mbti__fill" style="left:${marker}%;width:${50 - marker}%"></span>
-            <span class="mbti__dot" style="left:${marker}%"></span>
-          </span>
-          <p class="mbti__poles">
-            <span>${axis.mine}</span>
-            <span>${axis.other}</span>
-          </p>
-        </li>`;
-        })
-        .join("")}
-    </ul>
-    <p class="mbti__note">${MBTI.note}</p>`;
 }
 
 // Progressive disclosure: keep the CV scannable, but let a reader who
@@ -935,27 +816,9 @@ function initReveals() {
 }
 
 // ---------------------------------------------------------------
-// Skill bar fill — runs once on load so it never depends on
-// scrolling a row into view first.
-// ---------------------------------------------------------------
-
-function initSkillFills() {
-  const fills = document.querySelectorAll(".skill__fill");
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fills.forEach((fill) => {
-        const level = fill.closest(".skill__row").getAttribute("data-level");
-        fill.style.width = level + "%";
-      });
-    });
-  });
-}
-
-// ---------------------------------------------------------------
 // Live DCF model
 //
-// Same discounting maths as the Financial Modelling Dashboard:
-// each year's cash flow grows at `growth`, then gets discounted back
+// Each year's cash flow grows at `growth`, then gets discounted back
 // to today at `discount`. Drawn as an inline SVG, no chart library.
 // ---------------------------------------------------------------
 
@@ -1212,10 +1075,7 @@ function initModel() {
 function initFooterDate() {
   const el = document.getElementById("last-updated");
   if (!el) return;
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  el.textContent = `${dd}/${mm}/${now.getFullYear()}`;
+  el.textContent = LAST_UPDATED;
 }
 
 // ---------------------------------------------------------------
@@ -1226,16 +1086,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTimelineList(EDUCATION, "education-list");
   renderProjects();
   renderSkillGroups();
-  renderInterests();
-  renderPicks();
-  renderWorkingStyle();
-  renderMbti();
   initProjectToggles();
   initTheme();
   initNavToggle();
   initPrint();
   initReveals();
-  initSkillFills();
   initModel();
   initBetaModel();
   initFooterDate();
