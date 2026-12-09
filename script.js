@@ -316,95 +316,6 @@ const SKILL_GROUPS = [
 // Rendering
 // ---------------------------------------------------------------
 
-// ---------------------------------------------------------------
-// Beyond the CV
-// ---------------------------------------------------------------
-
-const INTERESTS = [
-  {
-    name: "Knowledge",
-    note: "What I read about and build with when nobody is asking me to.",
-    items: ["AI", "Machine learning", "Finance"],
-  },
-  {
-    name: "Sport",
-    note: "Team sport for the people, the gym for the discipline of showing up.",
-    items: ["Football", "Basketball", "Hypertrophy training"],
-  },
-  {
-    name: "Creative",
-    note: "Where I go when I have been looking at a spreadsheet for too long.",
-    items: ["Film", "Music", "Art"],
-  },
-];
-
-// Three named picks beat three category words: "Film, Music, Art" is a
-// list, a named film is a conversation.
-const PICKS = [
-  {
-    label: "Film",
-    title: "The Prestige",
-    meta: "Christopher Nolan, 2006",
-    note: "A film built like the trick it is about. The second watch is a different film from the first.",
-  },
-  {
-    label: "Album",
-    title: "UTOPIA",
-    meta: "Travis Scott, 2023",
-    note: "Dense, maximalist and meant to be loud. What I put on when I want to disappear into a task.",
-  },
-  {
-    label: "Art",
-    title: "The Starry Night",
-    meta: "Vincent van Gogh, 1889",
-    note: "Turbulence painted as something calm to look at. I have never got bored of it.",
-  },
-];
-
-// Statements about how I work, each tied to something on this site that
-// actually happened. A trait with no example behind it is just a word.
-const WORKING_STYLE = [
-  {
-    claim: "I would rather be right than fast.",
-    detail:
-      "At the Capital Region I verify equipment records, document risk assessments and complete safety checks before anything is signed off. Where a mistake has consequences, checking twice is the job rather than an overhead.",
-  },
-  {
-    claim: "If a task repeats, I build the tool.",
-    detail:
-      "There was no consolidated view of load and risk across the hospital's equipment carts, so I built a Streamlit dashboard that replaced the manual spreadsheet work instead of doing the spreadsheet faster.",
-  },
-  {
-    claim: "I say when something is outside what I know.",
-    detail:
-      "I have taken whole sections off my own CV because I could not defend every line of them. A short list I can stand behind is worth more to an employer than a long one I cannot.",
-  },
-];
-
-// Self-reported, and presented as such. The percentages are the ones
-// the questionnaire itself reports; they are not a measurement of
-// anything, which is what the note below says out loud.
-//
-// `pct` is read the way the test states it: 66 means 66 of 100 toward
-// `mine`, so 50 is no preference either way. `mine` is drawn on the
-// left, which puts the marker at (100 - pct) along the track: the
-// stronger the score, the closer the marker sits to its own trait.
-// 100% would land exactly on the pole.
-const MBTI = {
-  type: "INTJ-A",
-  name: "Architect",
-  source: { label: "16personalities", url: "https://www.16personalities.com/intj-personality" },
-  note:
-    "Self-reported, and the same result every time I have taken it. The percentages are what the questionnaire reports, not a measurement of anything. I show it because people ask, not because it proves something: this family of test is not a validated predictor of job performance, and I would not want to be hired on one. The section above is the part I would actually stand behind.",
-  axes: [
-    { letter: "I", mine: "Introverted", other: "Extraverted", pct: 66 },
-    { letter: "N", mine: "Intuitive", other: "Observant", pct: 71 },
-    { letter: "T", mine: "Thinking", other: "Feeling", pct: 79 },
-    { letter: "J", mine: "Judging", other: "Prospecting", pct: 72 },
-    { letter: "A", mine: "Assertive", other: "Turbulent", pct: 67 },
-  ],
-};
-
 function renderSkills() {
   const list = document.getElementById("skills-list");
   if (!list) return;
@@ -559,90 +470,6 @@ function renderSkillGroups() {
       </div>
     </section>`
   ).join("");
-}
-
-function renderInterests() {
-  const list = document.getElementById("interests");
-  if (!list) return;
-  list.innerHTML = INTERESTS.map(
-    (group) => `
-    <article class="skill-card reveal">
-      <h3 class="skill-card__name">${group.name}</h3>
-      <p class="skill-card__summary">${group.note}</p>
-      <ul class="courses__list interest__list">
-        ${group.items
-          .map((item) => `<li><span class="course">${item}</span></li>`)
-          .join("")}
-      </ul>
-    </article>`
-  ).join("");
-}
-
-function renderPicks() {
-  const list = document.getElementById("picks");
-  if (!list) return;
-  list.innerHTML = PICKS.map(
-    (pick) => `
-    <article class="pick reveal">
-      <span class="pick__label">${pick.label}</span>
-      <h3 class="pick__title">${pick.title}</h3>
-      <p class="pick__meta mono">${pick.meta}</p>
-      <p class="pick__note">${pick.note}</p>
-    </article>`
-  ).join("");
-}
-
-function renderWorkingStyle() {
-  const list = document.getElementById("working-style");
-  if (!list) return;
-  list.innerHTML = WORKING_STYLE.map(
-    (item) => `
-    <li class="work reveal">
-      <p class="work__claim">${item.claim}</p>
-      <p class="work__detail">${item.detail}</p>
-      ${
-        item.link
-          ? `<a class="course course--link work__link" href="${item.link.url}">${item.link.label}</a>`
-          : ""
-      }
-    </li>`
-  ).join("");
-}
-
-function renderMbti() {
-  const host = document.getElementById("mbti");
-  if (!host) return;
-  host.innerHTML = `
-    <div class="mbti__head">
-      <span class="mbti__type mono">${MBTI.type}</span>
-      <span class="mbti__name">${MBTI.name}</span>
-      <a class="course course--link" href="${MBTI.source.url}" target="_blank" rel="noopener">${MBTI.source.label}</a>
-    </div>
-    <ul class="mbti__axes">
-      ${MBTI.axes
-        .map((axis) => {
-          const marker = 100 - axis.pct; // distance from its own pole
-          return `
-        <li class="mbti__axis reveal">
-          <p class="mbti__value">
-            <span class="mbti__letter mono" aria-hidden="true">${axis.letter}</span>
-            <span class="mbti__pct mono">${axis.pct}%</span>
-            <span class="mbti__mine">${axis.mine}</span>
-          </p>
-          <span class="mbti__track">
-            <span class="mbti__mid" aria-hidden="true"></span>
-            <span class="mbti__fill" style="left:${marker}%;width:${50 - marker}%"></span>
-            <span class="mbti__dot" style="left:${marker}%"></span>
-          </span>
-          <p class="mbti__poles">
-            <span>${axis.mine}</span>
-            <span>${axis.other}</span>
-          </p>
-        </li>`;
-        })
-        .join("")}
-    </ul>
-    <p class="mbti__note">${MBTI.note}</p>`;
 }
 
 // Progressive disclosure: keep the CV scannable, but let a reader who
@@ -1226,10 +1053,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTimelineList(EDUCATION, "education-list");
   renderProjects();
   renderSkillGroups();
-  renderInterests();
-  renderPicks();
-  renderWorkingStyle();
-  renderMbti();
   initProjectToggles();
   initTheme();
   initNavToggle();
