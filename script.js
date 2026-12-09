@@ -81,16 +81,17 @@ const PROJECTS = [
     group: "finance",
     title: "Financial Modelling Dashboard",
     tag: "Streamlit",
-    desc: "Three financial models in one Streamlit app: a loan amortization schedule, a DCF valuation with terminal value, and a three-statement model linking income statement, cash flow and balance sheet. Each model runs either from typed assumptions or an uploaded CSV or Excel file, compares multiple scenarios side by side, and exports the full schedule as CSV.",
+    desc: "A Streamlit app for loan and investment amortization. It builds the full period-by-period schedule from typed assumptions or an uploaded CSV or Excel file, splits every payment into interest and principal, charts the balance down to zero, and exports the schedule as CSV. Upload several loans and it compares their payments, total interest and payoff times side by side. A DCF valuation is the next model going in.",
     link: "https://github.com/AndersBrovang/financial-modelling-dashboard",
     linkLabel: "View on GitHub",
     detail: {
-      stack: ["Python", "Streamlit", "pandas", "numpy-financial", "Plotly", "openpyxl"],
+      stack: ["Python", "Streamlit", "pandas", "numpy-financial", "openpyxl"],
       points: [
-        "The amortization model builds a period-by-period schedule, splits every payment into interest and principal, and charts the remaining balance over the full term.",
-        "The DCF model projects cash flows at a growth rate, discounts each year back to present value, and breaks the valuation down year by year rather than reporting a single number.",
-        "The three-statement model takes revenue and debt assumptions and links them through to cash, PP&E, debt and equity, so the balance sheet moves when the assumptions do.",
-        "Every model accepts an uploaded CSV or Excel file to run several scenarios at once, and exports its full schedule back out as CSV. Sample files are committed so it runs without any setup.",
+        "The payment comes from numpy-financial's pmt, then the schedule is built forward period by period: interest accrues on the running balance, principal is whatever the payment leaves over, and the balance falls by that amount.",
+        "The headline numbers are read off the finished schedule rather than from a separate formula \u2014 total interest, total paid and payoff time \u2014 so they cannot silently disagree with the table underneath them.",
+        "Two charts: the balance over the full term, and interest against principal per payment. The second is the one worth looking at, because it shows how long it takes before most of a payment is buying down the loan rather than paying for it.",
+        "Upload a CSV or Excel file of loans and it runs every row, summarises payment, total interest and payoff time for each, and overlays all their balances on one chart. A sample file is committed so it runs with no setup.",
+        "The DCF and three-statement models are not written yet. The repo README tracks which of the three are done, and this description follows it rather than running ahead of it.",
       ],
     },
   },
@@ -246,9 +247,8 @@ const SKILL_GROUPS = [
       {
         name: "DCF valuation",
         summary:
-          "Projecting cash flows, discounting them back to present value, and handling terminal value. Built as a model rather than a spreadsheet formula.",
+          "Projecting cash flows, discounting them back to present value, and reading the result year by year rather than as a single number. The interactive version on this site is the one I have actually built; the Python model is in progress.",
         evidence: [
-          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
           { label: "Live model", url: "models.html" },
         ],
       },
@@ -263,10 +263,8 @@ const SKILL_GROUPS = [
       {
         name: "Three-statement modelling",
         summary:
-          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together.",
-        evidence: [
-          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
-        ],
+          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together. I understand the structure from coursework, but I have not built one yet, so there is nothing here to point you at.",
+        evidence: [],
       },
     ],
   },
@@ -766,8 +764,7 @@ function initReveals() {
 // ---------------------------------------------------------------
 // Live DCF model
 //
-// Same discounting maths as the Financial Modelling Dashboard:
-// each year's cash flow grows at `growth`, then gets discounted back
+// Each year's cash flow grows at `growth`, then gets discounted back
 // to today at `discount`. Drawn as an inline SVG, no chart library.
 // ---------------------------------------------------------------
 
