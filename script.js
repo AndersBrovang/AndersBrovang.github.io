@@ -7,6 +7,11 @@
 // No self-assigned percentages. A number I gave myself is not evidence,
 // and the skills page says so out loud -- so the sidebar says what each
 // skill is actually for and lets the projects page carry the proof.
+// The date the site last actually changed. Set by hand when publishing:
+// a computed date would read the visitor's own clock, so the footer
+// would claim "today" however stale the page had become.
+const LAST_UPDATED = "09/12/2026";
+
 const SKILLS = [
   { name: "Python", note: "pandas, data cleaning and reconciliation" },
   { name: "Excel", note: "formulas, pivot tables, audits" },
@@ -1070,10 +1075,7 @@ function initModel() {
 function initFooterDate() {
   const el = document.getElementById("last-updated");
   if (!el) return;
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  el.textContent = `${dd}/${mm}/${now.getFullYear()}`;
+  el.textContent = LAST_UPDATED;
 }
 
 // ---------------------------------------------------------------
