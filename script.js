@@ -78,6 +78,25 @@ const EDUCATION = [
 // The CV page ignores it and just takes the first few.
 const PROJECTS = [
   {
+    group: "microstructure",
+    title: "Limit Order Book",
+    tag: "Matching engine",
+    desc: "The mechanism that sets prices in essentially every modern equity, futures and crypto market, built from scratch with no dependencies. A price-time priority matching engine that holds limit and market orders, matches them and cancels them, plus the microstructure measurements that make its output mean something: spread, microprice, depth imbalance and VWAP.",
+    link: "https://github.com/AndersBrovang/limit-order-book",
+    linkLabel: "View on GitHub",
+    detail: {
+      stack: ["Python", "pytest", "GitHub Actions"],
+      points: [
+        "Each side of the book keeps two indexes: a dict from price to a FIFO queue of the orders resting there, and a binary heap of live prices. The queue gives time priority in O(1) at both ends, and the heap makes the best quote O(1) to read and O(log n) to maintain. One sorted list of prices would pay O(n) per insertion, and iterating prices in order is not the hot path \u2014 \"give me the extreme price, cheaply\" is.",
+        "Prices are integer ticks, not floats. Exchanges quote on a discrete grid, so integers are the honest model rather than an approximation of one, and 0.1 + 0.2 != 0.3 in binary floating point \u2014 which inside a matching loop means fills that should never have happened. A float price raises TypeError.",
+        "Trades print at the resting order\u2019s price, so price improvement goes to whoever crossed the spread rather than to the book. Getting that backwards is the classic matching-engine bug: it quietly invents revenue that does not exist.",
+        "203 tests. Past the unit cases, randomised order flows assert the invariants a venue can never violate: the book is never crossed, every unit filled is filled exactly twice, no fully filled order is still resting, and no trade prints outside the taker\u2019s limit price.",
+        "Market impact is not assumed anywhere in the code \u2014 it falls out of the mechanism. Send 1,500 units into four levels of visible depth and the order walks up the book paying progressively worse prices, which is the whole reason execution algorithms slice large orders over time.",
+        "Cancellation is O(k) within its price level. Real venues cancel the large majority of orders they send, so the fix \u2014 an intrusive linked-list node per order \u2014 is written into the roadmap rather than papered over. The agent-based simulation layer is the next piece of work.",
+      ],
+    },
+  },
+  {
     group: "finance",
     title: "Financial Modelling Dashboard",
     tag: "Streamlit",
@@ -176,6 +195,7 @@ const SKILL_GROUPS = [
         summary:
           "My main language. Used daily at work for cleaning and reconciling inventory data, and for every data or finance tool I build outside it.",
         evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
           { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
           { label: "Stock EDA Dashboard", url: "https://github.com/AndersBrovang/Aktie-Dashboard" },
           { label: "Simple Linear Regression", url: "https://github.com/AndersBrovang/slr" },
@@ -242,8 +262,37 @@ const SKILL_GROUPS = [
     ],
   },
   {
+    name: "Systems and testing",
+    skills: [
+      {
+        name: "Data structures and complexity",
+        summary:
+          "Choosing a structure from the access pattern rather than by habit: heaps where the extreme element is what you need, FIFO queues where arrival order is the rule, and lazy deletion where removing eagerly would cost more than tolerating stale entries.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
+      {
+        name: "Testing and CI",
+        summary:
+          "pytest, and randomised testing where unit cases run out: asserting the properties that must hold after any sequence of inputs, not just the cases I thought of. Run on every push against three Python versions.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
+    ],
+  },
+  {
     name: "Financial modelling",
     skills: [
+      {
+        name: "Market microstructure",
+        summary:
+          "Where prices actually come from: price-time priority, the spread as the cost of immediacy, order book imbalance, and why a large order moves the price it is trying to trade at. Learned by building the matching engine rather than reading about it.",
+        evidence: [
+          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+        ],
+      },
       {
         name: "DCF valuation",
         summary:
