@@ -12,6 +12,14 @@
   --font-display: "Fraunces", serif;
   --font-body: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
+
+  /* Native chrome -- scrollbars, the sliders on the models page, focus
+     rings on form controls -- follows the theme instead of staying light. */
+  color-scheme: light;
+
+  /* Fraunces carries an optical-size axis. Letting the browser drive it
+     keeps the display face from thinning out at letterhead sizes. */
+  font-optical-sizing: auto;
 }
 
 :root[data-theme="dark"]{
@@ -23,11 +31,12 @@
   --accent-alt: #E2694F;
   --accent-wash: rgba(73, 176, 146, 0.13);
   --line: #26302A;
+  color-scheme: dark;
 }
 
 *{ box-sizing: border-box; }
 
-html{ scroll-behavior: smooth; }
+html{ scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
@@ -44,10 +53,22 @@ body{
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-.mono{ font-family: var(--font-mono); }
+.mono{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 a{ color: var(--accent); text-decoration-color: var(--line); text-underline-offset: 3px; }
 a:hover{ text-decoration-color: currentColor; }
+/* Buttons and chips already had a focus ring; plain links did not, which
+   left the contact row and every project link invisible to a keyboard. */
+a:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection{ background: var(--accent); color: var(--paper); }
+
+/* A jumped-to section should not sit flush against the viewport edge. */
+[id]{ scroll-margin-top: 28px; }
 
 /* ---------- Skip link ---------- */
 .skip-link{
@@ -360,10 +381,11 @@ a:hover{ text-decoration-color: currentColor; }
   position: absolute;
   left: -4.5px;
   top: 6px;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--paper);
+  border: 2px solid var(--accent);
 }
 .timeline__period{
   font-family: var(--font-mono);
@@ -753,7 +775,9 @@ a:hover{ text-decoration-color: currentColor; }
   --delay: 0s;
   border-top: 1px solid var(--line);
   padding-top: 16px;
+  transition: border-color 0.25s ease;
 }
+.skill-card:hover{ border-color: var(--accent); }
 .js .skill-card{
   opacity: 0;
   transform: translateY(6px);
@@ -763,6 +787,9 @@ a:hover{ text-decoration-color: currentColor; }
 .skill-card:nth-child(2){ --delay: 0.07s; }
 .skill-card:nth-child(3){ --delay: 0.14s; }
 .skill-card:nth-child(4){ --delay: 0.21s; }
+.skill-card:nth-child(5){ --delay: 0.28s; }
+.skill-card:nth-child(6){ --delay: 0.35s; }
+.skill-card:nth-child(7){ --delay: 0.42s; }
 .skill-card__name{ margin: 0 0 8px; font-size: 0.98rem; font-weight: 600; }
 .skill-card__summary{ margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
 .skill-card__evidence{ margin-top: 14px; }
