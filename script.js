@@ -4,11 +4,14 @@
 // index.html.
 // ---------------------------------------------------------------
 
+// No self-assigned percentages. A number I gave myself is not evidence,
+// and the skills page says so out loud -- so the sidebar says what each
+// skill is actually for and lets the projects page carry the proof.
 const SKILLS = [
-  { name: "Python", level: 65, note: "pandas, data cleaning/reconciliation" },
-  { name: "Excel", level: 85, note: "formulas, pivot tables, audits" },
-  { name: "Data analysis", level: 75, note: "reconciliation, QA checks" },
-  { name: "Risk management", level: 70, note: "procurement risk, safety checks" },
+  { name: "Python", note: "pandas, data cleaning and reconciliation" },
+  { name: "Excel", note: "formulas, pivot tables, audits" },
+  { name: "Data analysis", note: "reconciliation, QA checks" },
+  { name: "Risk management", note: "procurement risk, safety checks" },
 ];
 
 const EXPERIENCE = [
@@ -321,10 +324,9 @@ function renderSkills() {
   if (!list) return;
   list.innerHTML = SKILLS.map(
     (s) => `
-    <li class="skill__row reveal" data-level="${s.level}">
-      <span class="skill__name">${s.name}<br><span class="skill__note">${s.note}</span></span>
-      <span class="skill__track"><span class="skill__fill"></span></span>
-      <span class="skill__pct mono">${s.level}%</span>
+    <li class="skill__row reveal">
+      <span class="skill__name">${s.name}</span>
+      <span class="skill__note">${s.note}</span>
     </li>`
   ).join("");
 }
@@ -762,23 +764,6 @@ function initReveals() {
 }
 
 // ---------------------------------------------------------------
-// Skill bar fill — runs once on load so it never depends on
-// scrolling a row into view first.
-// ---------------------------------------------------------------
-
-function initSkillFills() {
-  const fills = document.querySelectorAll(".skill__fill");
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fills.forEach((fill) => {
-        const level = fill.closest(".skill__row").getAttribute("data-level");
-        fill.style.width = level + "%";
-      });
-    });
-  });
-}
-
-// ---------------------------------------------------------------
 // Live DCF model
 //
 // Same discounting maths as the Financial Modelling Dashboard:
@@ -1058,7 +1043,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavToggle();
   initPrint();
   initReveals();
-  initSkillFills();
   initModel();
   initBetaModel();
   initFooterDate();

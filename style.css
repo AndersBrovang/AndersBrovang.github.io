@@ -314,14 +314,8 @@ a:hover{ text-decoration-color: currentColor; }
 .langs__level{ font-size: 0.78rem; color: var(--ink-soft); }
 
 /* ---------- Skills ---------- */
-.skills{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-.skill__row{
-  --delay: 0s;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "name pct" "track track";
-  gap: 6px 10px;
-}
+.skills{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 17px; }
+.skill__row{ --delay: 0s; }
 .js .skill__row{
   opacity: 0;
   transform: translateY(6px);
@@ -334,30 +328,8 @@ a:hover{ text-decoration-color: currentColor; }
 .skill__row:nth-child(4){ --delay: 0.21s; }
 .skill__row:nth-child(5){ --delay: 0.28s; }
 .skill__row:nth-child(6){ --delay: 0.35s; }
-.skill__name{ grid-area: name; font-size: 0.88rem; font-weight: 500; }
-.skill__note{ display: block; font-size: 0.72rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
-.skill__track{
-  display: block;
-  grid-area: track;
-  height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.skill__fill{
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 1s cubic-bezier(.2,.7,.3,1);
-}
-.skill__pct{
-  grid-area: pct;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  align-self: start;
-}
+.skill__name{ display: block; font-size: 0.88rem; font-weight: 500; }
+.skill__note{ display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 3px; }
 
 /* ---------- Timeline ---------- */
 .timeline{
@@ -954,7 +926,7 @@ a:hover{ text-decoration-color: currentColor; }
 
   /* Keep the teal skill fills rather than letting the browser drop
      backgrounds to save ink. */
-  .skill__track, .skill__fill, .timeline__marker{
+  .timeline__marker{
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
