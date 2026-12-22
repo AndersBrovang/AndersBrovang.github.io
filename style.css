@@ -265,6 +265,7 @@ html[data-lang="da"] .en{ display: none !important; }
    diamond shape too, so nothing depends on telling red from green. */
 :root{
   --finance: #0B7A5E;
+  --finance-wash: rgba(11, 122, 94, 0.07);
   --osint: #5A4FC0;
   --osint-wash: rgba(90, 79, 192, 0.07);
   --flag: #C8452A;
@@ -272,6 +273,7 @@ html[data-lang="da"] .en{ display: none !important; }
 }
 :root[data-theme="dark"]{
   --finance: #2F9A7E;
+  --finance-wash: rgba(47, 154, 126, 0.13);
   --osint: #7F87E0;
   --osint-wash: rgba(127, 135, 224, 0.13);
   --flag: #D9603F;
@@ -301,6 +303,7 @@ html[data-lang="da"] .en{ display: none !important; }
 .btn:focus-visible, .visually-hidden:focus-visible + .btn{ outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn[hidden]{ display: none; }
 .btn.mono{ font-family: var(--font-mono); font-weight: 400; }
+.lab-finance{ --accent: var(--finance); --accent-wash: var(--finance-wash); }
 .lab-osint{ --accent: var(--osint); --accent-wash: var(--osint-wash); }
 @media (max-width: 620px){ .lab{ padding: 48px 20px 56px; } }
 
@@ -347,6 +350,16 @@ html[data-lang="da"] .en{ display: none !important; }
   margin: 0;
   font-style: italic;
 }
+
+/* ---------- The three areas, on the CV page ---------- */
+.areas{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: -18px 0 54px; }
+.areas__link{ padding: 12px 0 0; border-top: 3px solid var(--mark); color: var(--ink-soft); font-size: 0.88rem; text-decoration: none; }
+.areas__link strong{ display: block; font-family: var(--font-display); font-size: 1.24rem; font-weight: 600; color: var(--ink); }
+.areas__link:hover strong{ color: var(--mark); }
+.areas__link--finance{ --mark: var(--finance); }
+.areas__link--osint{ --mark: var(--osint); }
+.areas__link--fraud{ --mark: var(--flag); }
+@media (max-width: 560px){ .areas{ grid-template-columns: 1fr; gap: 16px; } }
 
 /* ---------- Body grid: sidebar + main ---------- */
 .cv-body{
@@ -787,7 +800,7 @@ html[data-lang="da"] .en{ display: none !important; }
 .sim__resample:hover{ border-color: var(--accent); color: var(--accent); }
 .sim__resample:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.sim__chart{ width: 100%; height: 190px; display: block; }
+.sim__chart{ width: 100%; height: auto; display: block; }
 .sim__path{ fill: none; stroke: var(--accent); stroke-opacity: 0.11; stroke-width: 1; }
 [data-theme="dark"] .sim__path{ stroke-opacity: 0.15; }
 .sim__median{ fill: none; stroke: var(--accent); stroke-width: 2; }
@@ -992,7 +1005,7 @@ html[data-lang="da"] .en{ display: none !important; }
      charts and the numbers they produced still say something, so
      those stay. */
   .utility, .skip-link, .project__toggle, .site-nav,
-  .model__controls, .sim__controls{ display: none !important; }
+  .model__controls, .sim__controls, .areas{ display: none !important; }
   .layout{ display: block; }
   .model{ grid-template-columns: 1fr; }
 

@@ -5,7 +5,8 @@
 // to today at `discount`. Drawn as an inline SVG, no chart library.
 // ---------------------------------------------------------------
 
-const kr = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+const inKroner = (value) => formatNumber(value) + " kr.";
+const inPercent = (value, digits) => formatNumber(value, { maximumFractionDigits: digits || 0 }) + say("%", " %");
 
 function computeDcf({ cashFlow, growth, discount, years }) {
   const rows = [];
@@ -202,28 +203,28 @@ function initModel() {
     const volatility = Number(inputs.volatility.value);
     const runs = Number(inputs.runs.value);
 
-    outputs.cashFlow.textContent = "DKK " + kr.format(assumptions.cashFlow);
-    outputs.growth.textContent = assumptions.growth + "%";
-    outputs.discount.textContent = assumptions.discount + "%";
+    outputs.cashFlow.textContent = inKroner(assumptions.cashFlow);
+    outputs.growth.textContent = inPercent(assumptions.growth);
+    outputs.discount.textContent = inPercent(assumptions.discount);
     outputs.years.textContent = assumptions.years;
-    outputs.volatility.textContent = "±" + volatility + "%";
-    outputs.runs.textContent = kr.format(runs);
+    outputs.volatility.textContent = "±" + inPercent(volatility);
+    outputs.runs.textContent = formatNumber(runs);
 
     // Deterministic view.
     const { rows, presentValue } = computeDcf(assumptions);
     chart.innerHTML = dcfChartMarkup(rows);
     outputs.label.textContent =
-      "Present value of " + assumptions.years + " years of cash flow";
-    outputs.total.textContent = "DKK " + kr.format(presentValue);
+      say(`Worth today, ${assumptions.years} years of cash flow`, `Værdi i dag af ${assumptions.years} års pengestrøm`);
+    outputs.total.textContent = inKroner(presentValue);
 
     // Simulated view.
     const { paths, values } = simulateDcf(assumptions, volatility, runs, seed);
     simChart.innerHTML = simChartMarkup(paths, values, assumptions.years);
 
     const sorted = values.slice().sort((a, b) => a - b);
-    outputs.p10.textContent = "DKK " + kr.format(percentile(sorted, 10));
-    outputs.p50.textContent = "DKK " + kr.format(percentile(sorted, 50));
-    outputs.p90.textContent = "DKK " + kr.format(percentile(sorted, 90));
+    outputs.p10.textContent = inKroner(percentile(sorted, 10));
+    outputs.p50.textContent = inKroner(percentile(sorted, 50));
+    outputs.p90.textContent = inKroner(percentile(sorted, 90));
   }
 
   // Dragging a slider fires continuously; only redraw once per frame.
@@ -248,6 +249,7 @@ function initModel() {
     });
   }
 
+  document.addEventListener("langchange", render);
   render();
 }
 
@@ -379,8 +381,8 @@ function initBetaModel() {
       observations: Number(inputs.observations.value),
     };
 
-    outputs.trueBeta.textContent = assumptions.trueBeta.toFixed(2);
-    outputs.noise.textContent = "±" + assumptions.noise + "%";
+    outputs.trueBeta.textContent = formatNumber(assumptions.trueBeta, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    outputs.noise.textContent = "±" + inPercent(assumptions.noise, 1);
     outputs.observations.textContent = assumptions.observations;
 
     const points = simulateReturns(assumptions, seed);
@@ -394,11 +396,11 @@ function initBetaModel() {
     );
 
     const margin = 1.96 * fit.standardError;
-    outputs.estimate.textContent = fit.slope.toFixed(2);
+    outputs.estimate.textContent = formatNumber(fit.slope, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     outputs.interval.textContent =
-      (fit.slope - margin).toFixed(2) + " to " + (fit.slope + margin).toFixed(2);
-    outputs.r2.textContent = fit.r2.toFixed(2);
-    outputs.truth.textContent = assumptions.trueBeta.toFixed(2);
+      formatNumber(fit.slope - margin, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + say(" to ", " til ") + formatNumber(fit.slope + margin, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    outputs.r2.textContent = formatNumber(fit.r2, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    outputs.truth.textContent = formatNumber(assumptions.trueBeta, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function update() {
@@ -423,6 +425,7 @@ function initBetaModel() {
     });
   }
 
+  document.addEventListener("langchange", render);
   render();
 }
 

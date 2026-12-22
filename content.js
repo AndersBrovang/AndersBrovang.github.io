@@ -310,7 +310,7 @@ const SKILL_GROUPS = [
         summary:
           "Projecting cash flows, discounting them back to present value, and reading the result year by year rather than as a single number. Built in Python and again as a live model on this site.",
         evidence: [
-          { label: "Live model", url: "models.html" },
+          { label: "Live model", url: "finance.html#model" },
           { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
         ],
       },

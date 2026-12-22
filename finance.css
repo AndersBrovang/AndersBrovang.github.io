@@ -1,0 +1,67 @@
+/* Finance page. Shared layout and colours are in style.css. */
+:root{ --surface-low: #CDE5DC; --surface-high: #06412F; }
+:root[data-theme="dark"]{ --surface-low: #1C4036; --surface-high: #8FE6C8; }
+
+/* ---------- The surface ---------- */
+.relief{ display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 40px; margin-top: 18px; align-items: center; }
+#surface{ display: block; width: 100%; height: 600px; cursor: grab; touch-action: pan-y; }
+#surface:active{ cursor: grabbing; }
+.relief__turn{ display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--ink-soft); flex-wrap: wrap; }
+.relief__value{ font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1.1; margin: 0 0 8px; }
+.relief__words{ margin: 0 0 24px; min-height: 6.4em; color: var(--ink-soft); }
+.relief__note{ margin: 24px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.relief .model__label, .loan .model__label, .model--wide .model__label, .sim .model__label{ font-size: 0.9rem; }
+.relief .model__value, .loan .model__value, .model--wide .model__value, .sim .model__value{ font-size: 0.88rem; white-space: nowrap; }
+.relief .beta__check, .model--wide .beta__check{ font-size: 0.9rem; align-items: flex-start; }
+.beta__check input{ margin-top: 4px; }
+
+/* ---------- The mortgage ---------- */
+.loan{ display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 52px; margin-top: 28px; }
+.loan__facts{ display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 22px; margin: 0 0 18px; }
+.loan__facts div{ display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.loan__facts dt{ font-size: 0.86rem; color: var(--ink-soft); max-width: 24ch; line-height: 1.35; }
+.loan__facts dd{ margin: 0; font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.loan__chart{ display: block; width: 100%; height: auto; }
+.m-repaid{ fill: var(--finance); background: var(--finance); }
+.m-interest{ fill: #A9B4AE; background: #A9B4AE; }
+.m-fee{ fill: var(--ink); background: var(--ink); }
+[data-theme="dark"] .m-interest{ fill: #566159; background: #566159; }
+.loan__chart g{ opacity: 0.82; }
+.loan__chart .is-open{ opacity: 1; }
+.m-axis{ fill: var(--ink-soft); font: 12px var(--font-body); }
+.m-base{ stroke: var(--ink-soft); }
+.m-pointer{ fill: var(--ink); }
+.loan__year{ display: flex; align-items: center; gap: 14px; font-size: 0.9rem; }
+.loan__year span{ min-width: 4.4em; }
+.loan__year input{ flex: 1; accent-color: var(--ink); }
+.loan__row{ display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 14px 0 0; }
+.loan__row dt{ font-size: 0.86rem; color: var(--ink-soft); }
+.loan__row dt i{ display: inline-block; width: 11px; height: 11px; margin-right: 7px; }
+.loan__row dd{ margin: 0; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.part .loan__words{ margin: 28px 0 8px; max-width: 74ch; font-size: 1.05rem; color: var(--ink); }
+.loan__note{ font-size: 0.88rem; margin: 0; }
+
+/* ---------- The older models, given more room ---------- */
+.model--wide{ grid-template-columns: 270px minmax(0, 1fr); gap: 52px; margin-top: 28px; }
+.model--wide .model__chart{ max-height: 330px; }
+.lab .sim__title{ font-family: var(--font-display); font-size: 1.32rem; }
+.lab .sim__lede, .lab .sim__note{ max-width: 68ch; font-size: 0.95rem; }
+.sim__stat dt{ font-size: 0.86rem; }
+.sim__stat dd{ font-size: 1.05rem; }
+.projects--wide{ margin-top: 14px; }
+.projects--wide .project__desc, .projects--wide .project__points{ max-width: 74ch; }
+.projects--wide .project:first-child{ border-top: 0; }
+
+@media (max-width: 1080px){
+  .relief{ grid-template-columns: 1fr; gap: 24px; }
+  .relief__words{ min-height: 0; }
+  .loan, .model--wide{ grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 620px){
+  #surface{ height: 330px; }
+  .loan__facts{ grid-template-columns: 1fr; gap: 14px; }
+}
+@media print{
+  .relief__turn, .loan__year, .btn{ display: none !important; }
+  .loan__chart rect, #surface{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
