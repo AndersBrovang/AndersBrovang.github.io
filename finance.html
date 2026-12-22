@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance | Anders Brovang Agergaard</title>
+<meta name="description" content="Live valuation, mortgage and regression models, and the Python projects behind them.">
+<link rel="canonical" href="https://andersbrovang.github.io/finance.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finance | Anders Brovang Agergaard">
+<meta property="og:description" content="Live valuation, mortgage and regression models, and the Python projects behind them.">
+<meta property="og:url" content="https://andersbrovang.github.io/finance.html">
+<meta property="og:image" content="https://andersbrovang.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Finance | Anders Brovang Agergaard">
+<meta name="twitter:description" content="Live valuation, mortgage and regression models, and the Python projects behind them.">
+<meta name="twitter:image" content="https://andersbrovang.github.io/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F6F5C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='600' text-anchor='middle' fill='%23F7F7F5'%3EA%3C/text%3E%3C/svg%3E">
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+      if (localStorage.getItem("nav") === "collapsed") {
+        root.classList.add("nav-collapsed");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="finance.css?v=27">
+</head>
+<body class="lab-finance">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="utility">
+  <button id="print-cv" class="util-btn" aria-label="Print or save this page as PDF">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  </button>
+  <button id="theme-toggle" class="util-btn theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</div>
+
+<div class="layout">
+
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="site-nav__top">
+      <a class="site-nav__brand" href="index.html">
+        <span class="site-nav__mark" aria-hidden="true">A</span>
+        <span class="site-nav__name">Anders Brovang<br>Agergaard</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-expanded="true" aria-controls="site-nav"
+              aria-label="Collapse navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="site-nav__list">
+      <li><a class="site-nav__link" href="index.html">CV</a></li>
+      <li><a class="site-nav__link is-active" href="finance.html" aria-current="page">Finance</a></li>
+      <li><a class="site-nav__link" href="osint.html">OSINT</a></li>
+      <li><a class="site-nav__link" href="fraud.html">Fraud lab</a></li>
+      <li><a class="site-nav__link" href="skills.html">Skills</a></li>
+    </ul>
+  </nav>
+
+  <main class="lab" id="main">
+
+    <header class="lab__head">
+      <h1 class="lab__title"><span class="en" lang="en">A valuation is a stack of assumptions</span><span class="da" lang="da">En værdiansættelse er en stak antagelser</span></h1>
+      <p class="lab__lede en" lang="en">What is a business worth if it earns 100,000 kr. a year? Discounted cash flow (DCF) adds up all future earnings, and counts them for less the further away they are. This surface shows the answer for every combination of growth and discount rate. It is anything but flat.</p>
+      <p class="lab__lede da" lang="da">Hvad er en virksomhed værd, hvis den tjener 100.000 kr. om året? Discounted cash flow (DCF) lægger alle fremtidige indtægter sammen og lader dem tælle mindre, jo længere væk de er. Fladen viser svaret for hver kombination af vækst og diskonteringsrente. Den er alt andet end flad.</p>
+    </header>
+
+    <section class="relief" aria-label="DCF">
+      <div class="relief__figure">
+        <canvas id="surface" role="img" aria-labelledby="surface-text"></canvas>
+        <p class="visually-hidden" id="surface-text"></p>
+        <div class="relief__turn">
+          <button type="button" class="btn" id="s-left"><span class="en" lang="en">Turn left</span><span class="da" lang="da">Drej til venstre</span></button>
+          <button type="button" class="btn" id="s-right"><span class="en" lang="en">Turn right</span><span class="da" lang="da">Drej til højre</span></button>
+          <span><span class="en" lang="en">or drag the figure</span><span class="da" lang="da">eller træk i figuren</span></span>
+        </div>
+      </div>
+      <div class="relief__side">
+        <p class="relief__value" id="s-value" aria-live="polite"></p>
+        <p class="relief__words" id="s-words"></p>
+        <div class="model__controls">
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Growth a year</span><span class="da" lang="da">Vækst om året</span><output class="model__value mono" for="s-growth" id="s-growth-out"></output></span>
+            <input type="range" id="s-growth" min="0" max="10" step="0.5" value="2">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Discount rate</span><span class="da" lang="da">Diskonteringsrente</span><output class="model__value mono" for="s-discount" id="s-discount-out"></output></span>
+            <input type="range" id="s-discount" min="2" max="14" step="0.5" value="8">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Years forecast one by one</span><span class="da" lang="da">År med egen prognose</span><output class="model__value mono" for="s-years" id="s-years-out"></output></span>
+            <input type="range" id="s-years" min="3" max="20" step="1" value="10">
+          </label>
+          <label class="beta__check"><input type="checkbox" id="s-terminal" checked><span><span class="en" lang="en">Include everything after that (terminal value)</span><span class="da" lang="da">Medtag alt derefter (terminalværdi)</span></span></label>
+        </div>
+        <p class="relief__note en" lang="en">The hatched floor is where growth is as high as the discount rate. There the formula has no answer. Same calculation as in my <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>, and tested against it.</p>
+      <p class="relief__note da" lang="da">Det skraverede gulv er dér, hvor væksten er lige så høj som diskonteringsrenten. Der har formlen intet svar. Samme beregning som i mit <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>, og testet mod det.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="loan-title">
+      <h2 class="part__title" id="loan-title"><span class="en" lang="en">A Danish mortgage, year by year</span><span class="da" lang="da">Et dansk realkreditlån, år for år</span></h2>
+      <p class="part__lede en" lang="en">A Danish mortgage is funded by selling bonds. The bond price decides how much you must borrow to get the money you need: at a price of 98, every 98 kr. in your hand is 100 kr. of debt. On top of the interest you pay the lender a yearly contribution of what you owe.</p>
+      <p class="part__lede da" lang="da">Et realkreditlån bliver betalt af obligationer, der sælges. Kursen afgør, hvor meget du skal låne for at få det beløb, du skal bruge: ved kurs 98 er hver 98 kr. i hånden 100 kr. i gæld. Oven i renten betaler du et årligt bidrag til realkreditinstituttet af det, du skylder.</p>
+      <div class="loan">
+        <div class="model__controls">
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Money you need</span><span class="da" lang="da">Beløb, du skal bruge</span><output class="model__value mono" for="m-need" id="m-need-out"></output></span>
+            <input type="range" id="m-need" min="500000" max="5000000" step="100000" value="2000000">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Bond interest</span><span class="da" lang="da">Obligationsrente</span><output class="model__value mono" for="m-rate" id="m-rate-out"></output></span>
+            <input type="range" id="m-rate" min="0.5" max="8" step="0.5" value="4">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Bond price</span><span class="da" lang="da">Kurs</span><output class="model__value mono" for="m-price" id="m-price-out"></output></span>
+            <input type="range" id="m-price" min="85" max="100" step="0.5" value="98">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Contribution a year</span><span class="da" lang="da">Bidrag om året</span><output class="model__value mono" for="m-fee-in" id="m-fee-out"></output></span>
+            <input type="range" id="m-fee-in" min="0.2" max="1.5" step="0.05" value="0.7">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Years without repayments</span><span class="da" lang="da">År uden afdrag</span><output class="model__value mono" for="m-free" id="m-free-out"></output></span>
+            <input type="range" id="m-free" min="0" max="10" step="1" value="0">
+          </label>
+        </div>
+        <div>
+          <dl class="loan__facts" id="m-facts" aria-live="polite"></dl>
+          <svg class="loan__chart" id="m-chart" role="img"></svg>
+          <label class="loan__year"><span><span class="en" lang="en">Year</span><span class="da" lang="da">År</span> <output class="mono" id="m-year-out"></output></span><input type="range" id="m-year" min="1" max="30" step="1" value="1"></label>
+          <dl class="loan__row" id="m-row"></dl>
+        </div>
+      </div>
+      <p class="loan__words" id="m-words"></p>
+      <p class="loan__note en" lang="en">An illustration of the mechanics, not an offer: the numbers are examples, and tax relief, fees and refinancing are left out.</p>
+      <p class="loan__note da" lang="da">En illustration af mekanikken, ikke et tilbud: tallene er eksempler, og skattefradrag, gebyrer og refinansiering er ikke med.</p>
+    </section>
+
+    <section class="part" id="model" aria-labelledby="dcf-title">
+      <h2 class="part__title" id="dcf-title"><span class="en" lang="en">Inside the DCF, and what happens without certainty</span><span class="da" lang="da">Inde i DCF-modellen, og hvad der sker uden sikkerhed</span></h2>
+      <p class="part__lede en" lang="en">The pale bars are the money each year. The dark ones are what that money is worth today. Here only the forecast years count, with no terminal value.</p>
+      <p class="part__lede da" lang="da">De lyse søjler er pengene hvert år. De mørke er, hvad de penge er værd i dag. Her tæller kun prognoseårene, uden terminalværdi.</p>
+      <div class="model model--wide">
+        <div class="model__controls">
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Cash flow in year 1</span><span class="da" lang="da">Pengestrøm i år 1</span><output class="model__value mono" for="in-cf" id="out-cf"></output></span>
+            <input type="range" id="in-cf" min="25000" max="500000" step="25000" value="100000">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Growth a year</span><span class="da" lang="da">Vækst om året</span><output class="model__value mono" for="in-growth" id="out-growth"></output></span>
+            <input type="range" id="in-growth" min="0" max="20" step="1" value="5">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Discount rate</span><span class="da" lang="da">Diskonteringsrente</span><output class="model__value mono" for="in-discount" id="out-discount"></output></span>
+            <input type="range" id="in-discount" min="1" max="25" step="1" value="10">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Years</span><span class="da" lang="da">År</span><output class="model__value mono" for="in-years" id="out-years"></output></span>
+            <input type="range" id="in-years" min="3" max="10" step="1" value="5">
+          </label>
+        </div>
+        <figure class="model__figure">
+          <svg class="model__chart" id="model-chart" viewBox="0 0 320 116" preserveAspectRatio="xMidYMid meet" role="img" aria-label="DCF"></svg>
+          <figcaption class="model__result"><span class="model__result-label" id="model-result-label"></span><strong class="model__npv mono" id="out-npv" aria-live="polite"></strong></figcaption>
+        </figure>
+      </div>
+      <div class="sim">
+        <h3 class="sim__title"><span class="en" lang="en">The same model, 500 times</span><span class="da" lang="da">Den samme model, 500 gange</span></h3>
+        <p class="sim__lede en" lang="en">Growth never lands on the same rate every year. Here each year's growth is drawn at random around it, again and again. This is called a Monte Carlo simulation, and it turns one number into a range.</p>
+      <p class="sim__lede da" lang="da">Væksten rammer aldrig den samme sats hvert år. Her trækkes hvert års vækst tilfældigt omkring den, igen og igen. Det kaldes en Monte Carlo-simulation, og den gør ét tal til et spænd.</p>
+        <div class="sim__controls">
+          <label class="model__field sim__field">
+            <span class="model__label"><span class="en" lang="en">How much growth varies</span><span class="da" lang="da">Hvor meget væksten svinger</span><output class="model__value mono" for="in-vol" id="out-vol"></output></span>
+            <input type="range" id="in-vol" min="0" max="30" step="1" value="12">
+          </label>
+          <label class="model__field sim__field">
+            <span class="model__label"><span class="en" lang="en">Simulations</span><span class="da" lang="da">Simulationer</span><output class="model__value mono" for="in-runs" id="out-runs"></output></span>
+            <input type="range" id="in-runs" min="100" max="1000" step="100" value="500">
+          </label>
+          <button type="button" class="btn" id="sim-resample"><span class="en" lang="en">Draw again</span><span class="da" lang="da">Træk igen</span></button>
+        </div>
+        <svg class="sim__chart" id="sim-chart" viewBox="0 0 640 190" role="img" aria-label="Monte Carlo"></svg>
+        <dl class="sim__stats">
+          <div class="sim__stat"><dt><span class="en" lang="en">One in ten ends below</span><span class="da" lang="da">Hver tiende ender under</span></dt><dd class="mono" id="sim-p10"></dd></div>
+          <div class="sim__stat sim__stat--median"><dt><span class="en" lang="en">Half end below</span><span class="da" lang="da">Halvdelen ender under</span></dt><dd class="mono" id="sim-p50" aria-live="polite"></dd></div>
+          <div class="sim__stat"><dt><span class="en" lang="en">One in ten ends above</span><span class="da" lang="da">Hver tiende ender over</span></dt><dd class="mono" id="sim-p90"></dd></div>
+        </dl>
+        <p class="sim__note en" lang="en">Set the variation to zero and all three numbers become the single answer above. That is how I check the simulation.</p>
+      <p class="sim__note da" lang="da">Sæt udsvinget til nul, og alle tre tal bliver til det ene svar ovenfor. Sådan kontrollerer jeg simulationen.</p>
+      </div>
+    </section>
+
+    <section class="part" id="beta" aria-labelledby="beta-title">
+      <h2 class="part__title" id="beta-title"><span class="en" lang="en">Beta is an estimate, not a fact</span><span class="da" lang="da">Beta er et skøn, ikke en kendsgerning</span></h2>
+      <p class="part__lede en" lang="en">Beta says how strongly a share moves with the market. It is the slope of a line through past returns, so it is uncertain. Choose the true beta, add noise, and see how close the line gets. The dashed line is the truth, and the solid one is the estimate.</p>
+      <p class="part__lede da" lang="da">Beta siger, hvor kraftigt en aktie bevæger sig med markedet. Det er hældningen på en linje gennem tidligere afkast, så den er usikker. Vælg den sande beta, tilføj støj, og se, hvor tæt linjen kommer på. Den stiplede linje er sandheden, og den optrukne er skønnet.</p>
+      <div class="model model--wide beta">
+        <div class="model__controls">
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">True beta</span><span class="da" lang="da">Sand beta</span><output class="model__value mono" for="in-beta" id="out-beta"></output></span>
+            <input type="range" id="in-beta" min="0" max="2" step="0.05" value="1.2">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Noise from the company itself</span><span class="da" lang="da">Støj fra virksomheden selv</span><output class="model__value mono" for="in-noise" id="out-noise"></output></span>
+            <input type="range" id="in-noise" min="0" max="10" step="0.5" value="3">
+          </label>
+          <label class="model__field">
+            <span class="model__label"><span class="en" lang="en">Observations</span><span class="da" lang="da">Observationer</span><output class="model__value mono" for="in-obs" id="out-obs"></output></span>
+            <input type="range" id="in-obs" min="15" max="300" step="5" value="120">
+          </label>
+          <label class="beta__check"><input type="checkbox" id="beta-residuals" checked><span><span class="en" lang="en">Show the gaps the line leaves</span><span class="da" lang="da">Vis afstandene til linjen</span></span></label>
+          <button type="button" class="btn" id="beta-resample"><span class="en" lang="en">Draw again</span><span class="da" lang="da">Træk igen</span></button>
+        </div>
+        <figure class="model__figure">
+          <svg class="beta__chart" id="beta-chart" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Beta"></svg>
+          <figcaption class="beta__legend">
+            <span class="beta__key beta__key--fit"><span class="en" lang="en">Estimate</span><span class="da" lang="da">Skøn</span></span>
+            <span class="beta__key beta__key--true"><span class="en" lang="en">Truth</span><span class="da" lang="da">Sandhed</span></span>
+            <span class="beta__key beta__key--axis"><span class="en" lang="en">Market return across, share return up</span><span class="da" lang="da">Markedets afkast vandret, aktiens lodret</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <dl class="sim__stats">
+        <div class="sim__stat"><dt><span class="en" lang="en">True beta</span><span class="da" lang="da">Sand beta</span></dt><dd class="mono" id="beta-truth"></dd></div>
+        <div class="sim__stat sim__stat--median"><dt><span class="en" lang="en">Estimated beta</span><span class="da" lang="da">Skønnet beta</span></dt><dd class="mono" id="beta-hat" aria-live="polite"></dd></div>
+        <div class="sim__stat"><dt><span class="en" lang="en">95% interval</span><span class="da" lang="da">95 %-interval</span></dt><dd class="mono" id="beta-interval"></dd></div>
+        <div class="sim__stat"><dt><span class="en" lang="en">R², the share the market explains</span><span class="da" lang="da">R², den del markedet forklarer</span></dt><dd class="mono" id="beta-r2"></dd></div>
+      </dl>
+      <p class="sim__note en" lang="en">With 15 observations the estimate often misses by a lot. A beta without a sample size behind it says very little. Same method as in my <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regression project</a>.</p>
+      <p class="sim__note da" lang="da">Med 15 observationer rammer skønnet ofte langt ved siden af. En beta uden antal observationer siger meget lidt. Samme metode som i mit <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regressionsprojekt</a>.</p>
+    </section>
+
+    <section class="part" aria-labelledby="projects-title">
+      <h2 class="part__title" id="projects-title"><span class="en" lang="en">Projects</span><span class="da" lang="da">Projekter</span></h2>
+      <div class="projects projects--wide" data-projects data-group="finance"></div>
+    </section>
+
+    <section class="part" aria-labelledby="maths-title">
+      <h2 class="part__title" id="maths-title"><span class="en" lang="en">The maths underneath</span><span class="da" lang="da">Matematikken nedenunder</span></h2>
+      <p class="part__lede en" lang="en">Small programs that do by hand what a library would normally hide, so I can see where they break.</p>
+      <p class="part__lede da" lang="da">Små programmer, der gør i hånden, hvad et bibliotek normalt skjuler, så jeg kan se, hvor de går i stykker.</p>
+      <div class="projects projects--wide" data-projects data-group="numerical"></div>
+    </section>
+
+    <footer class="cv-footer">
+      <p><span class="en" lang="en">Made with</span><span class="da" lang="da">Lavet med</span> <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>. <span class="en" lang="en">Last updated</span><span class="da" lang="da">Sidst opdateret</span> <span class="mono" id="last-updated"></span>.</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="site.js?v=27"></script>
+<script src="content.js?v=27"></script>
+<script src="models.js?v=27"></script>
+<script src="finance-models.js?v=27"></script>
+<script src="finance.js?v=27"></script>
+</body>
+</html>
