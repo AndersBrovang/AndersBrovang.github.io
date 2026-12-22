@@ -10,7 +10,7 @@
 // The date the site last actually changed. Set by hand when publishing:
 // a computed date would read the visitor's own clock, so the footer
 // would claim "today" however stale the page had become.
-const LAST_UPDATED = "09/12/2026";
+const LAST_UPDATED = "22/12/2026";
 
 const SKILLS = [
   { name: "Python", note: "pandas, data cleaning and reconciliation" },
@@ -63,12 +63,10 @@ const EDUCATION = [
       {
         name: "Econometrics A",
         url: "https://kurser.ku.dk/course/ndab20005u/2026-2027",
-        inProgress: true,
       },
       {
         name: "Numerical Methods",
         url: "https://kurser.ku.dk/course/ndab22009u/2026-2027",
-        inProgress: true,
       },
     ],
   },
@@ -83,21 +81,39 @@ const EDUCATION = [
 // The CV page ignores it and just takes the first few.
 const PROJECTS = [
   {
-    group: "microstructure",
-    title: "Limit Order Book",
-    tag: "Matching engine",
-    desc: "The mechanism that sets prices in essentially every modern equity, futures and crypto market, built from scratch with no dependencies. A price-time priority matching engine that holds limit and market orders, matches them and cancels them, plus the microstructure measurements that make its output mean something: spread, microprice, depth imbalance and VWAP.",
-    link: "https://github.com/AndersBrovang/limit-order-book",
+    group: "osint",
+    title: "newsmon",
+    tag: "OSINT",
+    desc: "A command line tool for open-source intelligence (OSINT), which means answering a defined question from public sources. It collects news feeds, stores each article once in a database, and writes a digest sorted by topic. Every item shows where it came from, which keyword matched, and how reliable its source usually is.",
+    link: "https://github.com/AndersBrovang/newsmon",
     linkLabel: "View on GitHub",
     detail: {
-      stack: ["Python", "pytest", "GitHub Actions"],
+      stack: ["Python", "SQLite", "httpx", "feedparser", "pytest", "GitHub Actions"],
       points: [
-        "Each side of the book keeps two indexes: a dict from price to a FIFO queue of the orders resting there, and a binary heap of live prices. The queue gives time priority in O(1) at both ends, and the heap makes the best quote O(1) to read and O(log n) to maintain. One sorted list of prices would pay O(n) per insertion, and iterating prices in order is not the hot path \u2014 \"give me the extreme price, cheaply\" is.",
-        "Prices are integer ticks, not floats. Exchanges quote on a discrete grid, so integers are the honest model rather than an approximation of one, and 0.1 + 0.2 != 0.3 in binary floating point \u2014 which inside a matching loop means fills that should never have happened. A float price raises TypeError.",
-        "Trades print at the resting order\u2019s price, so price improvement goes to whoever crossed the spread rather than to the book. Getting that backwards is the classic matching-engine bug: it quietly invents revenue that does not exist.",
-        "203 tests. Past the unit cases, randomised order flows assert the invariants a venue can never violate: the book is never crossed, every unit filled is filled exactly twice, no fully filled order is still resting, and no trade prints outside the taker\u2019s limit price.",
-        "Market impact is not assumed anywhere in the code \u2014 it falls out of the mechanism. Send 1,500 units into four levels of visible depth and the order walks up the book paying progressively worse prices, which is the whole reason execution algorithms slice large orders over time.",
-        "Cancellation is O(k) within its price level. Real venues cancel the large majority of orders they send, so the fix \u2014 an intrusive linked-list node per order \u2014 is written into the roadmap rather than papered over. The agent-based simulation layer is the next piece of work.",
+        "Starts from written questions, not from feeds. The collection plan lists what the tool is trying to find out, why each source was chosen and what is known to be missing.",
+        "Keywords take wildcards, because Danish joins and inflects words: sanktion* finds sanktionerne, and *angreb* finds cyberangrebet.",
+        "Topics are matched when the digest is written, not when an article is collected. A keyword added today therefore also searches last week.",
+        "Each source carries a reliability letter from A to F, taken from the Admiralty system. The digest says plainly that a reliable source can still be wrong.",
+        "It identifies itself to publishers, follows robots.txt, waits between requests and only downloads feeds that have changed.",
+        "The digest lists silent feeds, so a gap in the coverage is not mistaken for a quiet week.",
+      ],
+    },
+  },
+  {
+    group: "finance",
+    title: "Portfolio Management Dashboard",
+    tag: "CAPM",
+    desc: "Builds an equal-weighted portfolio from a list of 40 large US companies and measures its risk and return against the S&P 500. It calculates beta, the return the capital asset pricing model (CAPM) would expect, Jensen's alpha, and the Sharpe and Sortino ratios, all from daily prices.",
+    link: "https://github.com/AndersBrovang/portfolio-project",
+    linkLabel: "View on GitHub",
+    detail: {
+      stack: ["Python", "Streamlit", "yfinance", "pandas", "NumPy", "Plotly"],
+      points: [
+        "Beta is the covariance with the market divided by the variance of the market. Both come from the same covariance matrix, so they always use the same degrees of freedom.",
+        "R\u00b2 sits next to every beta. A beta of 1.4 means far less when the market explains a tenth of the movement than when it explains most of it.",
+        "The Security Market Line chart plots what each stock actually returned, so the vertical distance to the line is its alpha.",
+        "Sortino only counts returns that fell short of the risk-free rate. Sharpe punishes a portfolio for rising quickly as well as for falling.",
+        "Past returns are used to estimate future ones, and the list only contains companies that are large today. The README says what that does to the results.",
       ],
     },
   },
@@ -105,17 +121,16 @@ const PROJECTS = [
     group: "finance",
     title: "Financial Modelling Dashboard",
     tag: "Streamlit",
-    desc: "A Streamlit app for loan and investment amortization. It builds the full period-by-period schedule from typed assumptions or an uploaded CSV or Excel file, splits every payment into interest and principal, charts the balance down to zero, and exports the schedule as CSV. Upload several loans and it compares their payments, total interest and payoff times side by side. A DCF valuation is the next model going in.",
+    desc: "A Streamlit app with three financial models: a loan amortisation schedule, a discounted cash flow (DCF) valuation with an optional terminal value, and a three-statement model that links the income statement, cash flow and balance sheet. Each one runs on typed assumptions or on an uploaded CSV or Excel file, where every row becomes a scenario.",
     link: "https://github.com/AndersBrovang/financial-modelling-dashboard",
     linkLabel: "View on GitHub",
     detail: {
       stack: ["Python", "Streamlit", "pandas", "numpy-financial", "openpyxl"],
       points: [
-        "The payment comes from numpy-financial's pmt, then the schedule is built forward period by period: interest accrues on the running balance, principal is whatever the payment leaves over, and the balance falls by that amount.",
-        "The headline numbers are read off the finished schedule rather than from a separate formula \u2014 total interest, total paid and payoff time \u2014 so they cannot silently disagree with the table underneath them.",
-        "Two charts: the balance over the full term, and interest against principal per payment. The second is the one worth looking at, because it shows how long it takes before most of a payment is buying down the loan rather than paying for it.",
-        "Upload a CSV or Excel file of loans and it runs every row, summarises payment, total interest and payoff time for each, and overlays all their balances on one chart. A sample file is committed so it runs with no setup.",
-        "The DCF and three-statement models are not written yet. The repo README tracks which of the three are done, and this description follows it rather than running ahead of it.",
+        "Amortisation: interest accrues on the running balance, principal is whatever the payment leaves over, and the balance falls by that amount. The totals are read off the finished schedule, so they cannot disagree with it.",
+        "DCF: the terminal value is left out, with a warning, when growth is as high as the discount rate. The formula has no meaningful answer there.",
+        "Three statements: every year checks that assets equal debt plus equity, and the app shows an error if they do not.",
+        "Interest is charged on the debt at the start of the year, before the repayment. That avoids the circular reference between interest and cash.",
       ],
     },
   },
@@ -123,16 +138,16 @@ const PROJECTS = [
     group: "finance",
     title: "Stock EDA Dashboard",
     tag: "yfinance",
-    desc: "Pulls live market data for any ticker from Yahoo Finance and renders it across three views: a Plotly candlestick chart with 20 and 50-day moving averages, a 50-bin histogram of daily returns for reading volatility, and a cleaned data table with one-click CSV export.",
+    desc: "Pulls market data for any ticker from Yahoo Finance and shows it in three views: a candlestick chart with a 20-day moving average, a histogram of daily returns for reading volatility, and a data table with CSV export. The annual Sharpe ratio is calculated from a risk-free rate the user sets.",
     link: "https://github.com/AndersBrovang/Aktie-Dashboard",
     linkLabel: "View on GitHub",
     detail: {
       stack: ["Python", "Streamlit", "yfinance", "pandas", "Plotly"],
       points: [
-        "Fetches OHLC history for any ticker on demand, then derives the 20 and 50-day simple moving averages and daily percentage returns with pandas rolling windows.",
-        "Separates the technical view from the risk view deliberately: candlesticks answer where the price went, the returns histogram answers how violently it got there.",
-        "The cleaned and derived dataset is downloadable as CSV, so the dashboard doubles as a data-prep step for further analysis.",
-        "Built with a Danish interface.",
+        "Calculates 20 and 50-day moving averages and daily percentage returns with pandas. The chart shows the 20-day average, and the exported data contains both.",
+        "Sharpe is the average daily return above the risk-free rate, divided by its standard deviation and scaled to a year.",
+        "Price and risk are kept in separate views: candlesticks answer where the price went, the histogram answers how violently it got there.",
+        "The interface is in Danish.",
       ],
     },
   },
@@ -166,7 +181,7 @@ const PROJECTS = [
         "L is never computed separately. Every entry below the diagonal is the multiplier used to eliminate that position, so L ends up being a record of the elimination steps themselves.",
         "Partial pivoting picks the largest-magnitude entry in each column as the pivot before eliminating with it. Back-substitution divides by the pivot, so a pivot close to zero amplifies whatever rounding error already exists by roughly 1/pivot.",
         "Elimination runs on a float copy of A rather than on A itself, and each row swap is applied to both U and the already-filled part of L.",
-        "Same underlying concern as the catastrophic cancellation experiment below: the algebra is exact, the arithmetic is not, and the implementation has to account for the gap.",
+        "Same underlying concern as the catastrophic cancellation experiment: the algebra is exact, the arithmetic is not, and the implementation has to account for the gap.",
       ],
     },
   },
@@ -200,7 +215,8 @@ const SKILL_GROUPS = [
         summary:
           "My main language. Used daily at work for cleaning and reconciling inventory data, and for every data or finance tool I build outside it.",
         evidence: [
-          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+          { label: "newsmon", url: "https://github.com/AndersBrovang/newsmon" },
+          { label: "Portfolio Management Dashboard", url: "https://github.com/AndersBrovang/portfolio-project" },
           { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
           { label: "Stock EDA Dashboard", url: "https://github.com/AndersBrovang/Aktie-Dashboard" },
           { label: "Simple Linear Regression", url: "https://github.com/AndersBrovang/slr" },
@@ -215,7 +231,7 @@ const SKILL_GROUPS = [
       {
         name: "pandas",
         summary:
-          "Rolling windows, derived columns, grouping and reshaping. Used for the moving averages and daily return series in the stock dashboard, and for cleaning at work.",
+          "Rolling windows and derived columns. Used for the moving averages and daily return series in the stock dashboard, and for cleaning at work.",
         evidence: [
           { label: "Stock EDA Dashboard", url: "https://github.com/AndersBrovang/Aktie-Dashboard" },
         ],
@@ -259,7 +275,7 @@ const SKILL_GROUPS = [
       {
         name: "Regression",
         summary:
-          "Ordinary least squares from both sides: the closed form you derive by hand, and the matrix formulation that generalises to more regressors. Currently taking Econometrics A.",
+          "Ordinary least squares from both sides: the closed form you derive by hand, and the matrix formulation that generalises to more regressors. I have passed Econometrics A.",
         evidence: [
           { label: "Simple Linear Regression", url: "https://github.com/AndersBrovang/slr" },
         ],
@@ -267,22 +283,22 @@ const SKILL_GROUPS = [
     ],
   },
   {
-    name: "Systems and testing",
+    name: "Open sources and testing",
     skills: [
       {
-        name: "Data structures and complexity",
+        name: "Source evaluation",
         summary:
-          "Choosing a structure from the access pattern rather than by habit: heaps where the extreme element is what you need, FIFO queues where arrival order is the rule, and lazy deletion where removing eagerly would cost more than tolerating stale entries.",
+          "Rating how reliable a source usually is, separately from whether one claim is true, and writing down why. Counting two articles that share a publisher as one source.",
         evidence: [
-          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+          { label: "newsmon collection plan", url: "https://github.com/AndersBrovang/newsmon/blob/main/docs/collection-plan.md" },
         ],
       },
       {
         name: "Testing and CI",
         summary:
-          "pytest, and randomised testing where unit cases run out: asserting the properties that must hold after any sequence of inputs, not just the cases I thought of. Run on every push against three Python versions.",
+          "pytest and linting that run on every change, against three Python versions. The keyword matching is tested on labelled headlines, including the ones it should not match.",
         evidence: [
-          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+          { label: "newsmon", url: "https://github.com/AndersBrovang/newsmon" },
         ],
       },
     ],
@@ -291,19 +307,20 @@ const SKILL_GROUPS = [
     name: "Financial modelling",
     skills: [
       {
-        name: "Market microstructure",
+        name: "Portfolio risk and return",
         summary:
-          "Where prices actually come from: price-time priority, the spread as the cost of immediacy, order book imbalance, and why a large order moves the price it is trying to trade at. Learned by building the matching engine rather than reading about it.",
+          "Beta, CAPM, Jensen's alpha, Sharpe and Sortino, calculated from daily prices and compared with the market over the same period.",
         evidence: [
-          { label: "Limit Order Book", url: "https://github.com/AndersBrovang/limit-order-book" },
+          { label: "Portfolio Management Dashboard", url: "https://github.com/AndersBrovang/portfolio-project" },
         ],
       },
       {
         name: "DCF valuation",
         summary:
-          "Projecting cash flows, discounting them back to present value, and reading the result year by year rather than as a single number. The interactive version on this site is the one I have actually built; the Python model is in progress.",
+          "Projecting cash flows, discounting them back to present value, and reading the result year by year rather than as a single number. Built in Python and again as a live model on this site.",
         evidence: [
           { label: "Live model", url: "models.html" },
+          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
         ],
       },
       {
@@ -317,8 +334,10 @@ const SKILL_GROUPS = [
       {
         name: "Three-statement modelling",
         summary:
-          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together. I understand the structure from coursework, but I have not built one yet, so there is nothing here to point you at.",
-        evidence: [],
+          "Linking revenue and debt assumptions through the income statement, cash flow and balance sheet so the three move together, and checking every year that the balance sheet balances.",
+        evidence: [
+          { label: "Financial Modelling Dashboard", url: "https://github.com/AndersBrovang/financial-modelling-dashboard" },
+        ],
       },
     ],
   },
@@ -327,7 +346,7 @@ const SKILL_GROUPS = [
     skills: [
       {
         name: "Streamlit",
-        summary: "The front end for both dashboards: inputs, tabs, file upload and CSV export.",
+        summary: "The front end for all three dashboards: inputs, tabs, file upload and CSV export.",
         evidence: [],
       },
       {
@@ -345,12 +364,6 @@ const SKILL_GROUPS = [
   {
     name: "Currently learning",
     skills: [
-      {
-        name: "SQL",
-        summary:
-          "Selects, filtering and joins so far. Not yet at the point where I would put it on the list above.",
-        evidence: [],
-      },
       {
         name: "Machine learning",
         summary:
