@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,33 +24,35 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F6F5C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='600' text-anchor='middle' fill='%23F7F7F5'%3EA%3C/text%3E%3C/svg%3E">
 
 <script>
-  // Apply the stored theme before first paint so dark-mode users
-  // never see a flash of the light theme. Also marks that JS is
-  // running, which the scroll-reveal styles key off.
+  // Theme and language are set before the first paint, so the page never
+  // flashes in the wrong one. Light is the default. A link can choose the
+  // language with ?lang=da or ?lang=en.
   (function () {
-    var root = document.documentElement;
+    var root = document.documentElement, lang = /[?&]lang=(da|en)\b/.exec(location.search);
     root.classList.add("js");
     try {
-      var stored = localStorage.getItem("theme");
-      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      root.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
-      if (localStorage.getItem("nav") === "collapsed") {
-        root.classList.add("nav-collapsed");
-      }
-    } catch (e) {}
+      if (lang) localStorage.setItem("lang", lang[1]);
+      if (localStorage.getItem("theme") === "dark") root.setAttribute("data-theme", "dark");
+      if (localStorage.getItem("nav") === "collapsed") root.classList.add("nav-collapsed");
+      lang = localStorage.getItem("lang");
+    } catch (e) { lang = lang && lang[1]; }
+    if (lang !== "da" && lang !== "en") lang = /^da\b/i.test(navigator.language) ? "da" : "en";
+    root.setAttribute("data-lang", lang);
+    root.lang = lang;
   })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main"><span class="en" lang="en">Skip to content</span><span class="da" lang="da">Gå til indhold</span></a>
 
 <div class="utility">
+  <button id="lang-toggle" class="util-btn util-btn--lang" type="button"><span class="en" lang="da">Dansk</span><span class="da" lang="en">English</span></button>
   <button id="print-cv" class="util-btn" aria-label="Print or save this CV as PDF">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
   </button>
@@ -78,10 +80,10 @@
     </div>
     <ul class="site-nav__list">
       <li><a class="site-nav__link is-active" href="index.html" aria-current="page">CV</a></li>
-      <li><a class="site-nav__link" href="finance.html">Finance</a></li>
+      <li><a class="site-nav__link" href="finance.html"><span class="en" lang="en">Finance</span><span class="da" lang="da">Finans</span></a></li>
       <li><a class="site-nav__link" href="osint.html">OSINT</a></li>
       <li><a class="site-nav__link" href="fraud.html">Fraud lab</a></li>
-      <li><a class="site-nav__link" href="skills.html">Skills</a></li>
+      <li><a class="site-nav__link" href="skills.html"><span class="en" lang="en">Skills</span><span class="da" lang="da">Kompetencer</span></a></li>
     </ul>
   </nav>
 
@@ -90,7 +92,7 @@
     <!-- LETTERHEAD -->
     <header class="cv-header">
       <h1 class="cv-name">Anders Brovang Agergaard</h1>
-      <p class="cv-role">Computer Science &amp; Economics student at the University of Copenhagen</p>
+      <p class="cv-role"><span class="en" lang="en">Computer Science &amp; Economics student at the University of Copenhagen</span><span class="da" lang="da">Studerende på Datalogi-Økonomi ved Københavns Universitet</span></p>
       <ul class="cv-contact">
         <li>
           <svg class="cv-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
@@ -105,17 +107,16 @@
           <a href="https://www.linkedin.com/in/abrovang/" target="_blank" rel="noopener">linkedin.com/in/abrovang</a>
         </li>
         <li>
-          <svg class="cv-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Copenhagen, Denmark
+          <svg class="cv-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>          <span class="en" lang="en">Copenhagen, Denmark</span><span class="da" lang="da">København, Danmark</span>
         </li>
       </ul>
-      <p class="cv-open">A highly motivated student combining quantitative analysis with financial modelling.</p>
+      <p class="cv-open"><span class="en" lang="en">A highly motivated student combining quantitative analysis with financial modelling.</span><span class="da" lang="da">En meget motiveret studerende, der kombinerer kvantitativ analyse med finansiel modellering.</span></p>
     </header>
 
     <nav class="areas" aria-label="Main areas">
-      <a class="areas__link areas__link--finance" href="finance.html"><strong>Finance</strong>How money and prices behave</a>
-      <a class="areas__link areas__link--osint" href="osint.html"><strong>OSINT</strong>What public sources can tell you</a>
-      <a class="areas__link areas__link--fraud" href="fraud.html"><strong>Fraud lab</strong>Where the two meet</a>
+      <a class="areas__link areas__link--finance" href="finance.html"><strong><span class="en" lang="en">Finance</span><span class="da" lang="da">Finans</span></strong><span class="en" lang="en">How money and prices behave</span><span class="da" lang="da">Hvordan penge og priser opfører sig</span></a>
+      <a class="areas__link areas__link--osint" href="osint.html"><strong>OSINT</strong><span class="en" lang="en">What public sources can tell you</span><span class="da" lang="da">Hvad åbne kilder kan fortælle</span></a>
+      <a class="areas__link areas__link--fraud" href="fraud.html"><strong>Fraud lab</strong><span class="en" lang="en">Where the two meet</span><span class="da" lang="da">Hvor de to mødes</span></a>
     </nav>
 
     <!-- BODY: sidebar + main -->
@@ -123,54 +124,54 @@
 
       <aside class="cv-sidebar">
         <section class="cv-block">
-          <h2 class="cv-block__title">At a glance</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">At a glance</span><span class="da" lang="da">Kort fortalt</span></h2>
           <dl class="facts">
             <div class="facts__row">
-              <dt>Current focus</dt>
-              <dd>Python, data analysis, numerical methods</dd>
+              <dt><span class="en" lang="en">Current focus</span><span class="da" lang="da">Fokus lige nu</span></dt>
+              <dd><span class="en" lang="en">Python, data analysis, numerical methods</span><span class="da" lang="da">Python, dataanalyse, numeriske metoder</span></dd>
             </div>
             <div class="facts__row">
-              <dt>Based in</dt>
-              <dd>Copenhagen, Denmark</dd>
+              <dt><span class="en" lang="en">Based in</span><span class="da" lang="da">Bor i</span></dt>
+              <dd><span class="en" lang="en">Copenhagen, Denmark</span><span class="da" lang="da">København</span></dd>
             </div>
           </dl>
         </section>
 
         <section class="cv-block" id="skills">
-          <h2 class="cv-block__title">Skills</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Skills</span><span class="da" lang="da">Kompetencer</span></h2>
           <ul class="skills" id="skills-list">
-            <!-- populated by script.js -->
+            <!-- populated by content.js -->
           </ul>
         </section>
 
         <section class="cv-block" id="learning">
-          <h2 class="cv-block__title">Working on</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Working on</span><span class="da" lang="da">Arbejder på</span></h2>
           <ul class="langs">
             <li>
               <span class="langs__name">Open-source intelligence</span>
-              <span class="langs__level">Learning</span>
+              <span class="langs__level"><span class="en" lang="en">Learning</span><span class="da" lang="da">Lærer</span></span>
             </li>
             <li>
               <span class="langs__name">Machine learning</span>
-              <span class="langs__level">Learning</span>
+              <span class="langs__level"><span class="en" lang="en">Learning</span><span class="da" lang="da">Lærer</span></span>
             </li>
             <li>
-              <span class="langs__name">Financial modelling</span>
-              <span class="langs__level">Learning</span>
+              <span class="langs__name"><span class="en" lang="en">Financial modelling</span><span class="da" lang="da">Finansiel modellering</span></span>
+              <span class="langs__level"><span class="en" lang="en">Learning</span><span class="da" lang="da">Lærer</span></span>
             </li>
           </ul>
         </section>
 
         <section class="cv-block" id="languages">
-          <h2 class="cv-block__title">Languages</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Languages</span><span class="da" lang="da">Sprog</span></h2>
           <ul class="langs">
             <li>
-              <span class="langs__name">Danish</span>
-              <span class="langs__level">Native</span>
+              <span class="langs__name"><span class="en" lang="en">Danish</span><span class="da" lang="da">Dansk</span></span>
+              <span class="langs__level"><span class="en" lang="en">Native</span><span class="da" lang="da">Modersmål</span></span>
             </li>
             <li>
-              <span class="langs__name">English</span>
-              <span class="langs__level">Fluent</span>
+              <span class="langs__name"><span class="en" lang="en">English</span><span class="da" lang="da">Engelsk</span></span>
+              <span class="langs__level"><span class="en" lang="en">Fluent</span><span class="da" lang="da">Flydende</span></span>
             </li>
           </ul>
         </section>
@@ -178,39 +179,46 @@
 
       <div class="cv-main">
         <section class="cv-block">
-          <h2 class="cv-block__title">Summary</h2>
-          <p class="cv-summary">
+          <h2 class="cv-block__title"><span class="en" lang="en">Summary</span><span class="da" lang="da">Profil</span></h2>
+          <p class="cv-summary en" lang="en">
             Computer Science and Economics student who works as a student
             assistant for the Capital Region of Denmark, supporting quality
             assurance on equipment procurement and building Python tools
             for data cleaning and reporting. Outside of that, I build small
-            data and finance tools, from stock dashboards to financial
-            models, to practice turning raw data into something
-            decision-ready.
+            tools in finance and open-source research, to practise turning
+            raw data into something people can decide from.
+          </p>
+          <p class="cv-summary da" lang="da">
+            Studerende på Datalogi-Økonomi med studiejob i Region
+            Hovedstaden, hvor jeg hjælper med kvalitetssikring af indkøb af
+            udstyr og bygger Python-værktøjer til datarensning og
+            rapportering. Ved siden af bygger jeg små værktøjer inden for
+            finans og åbne kilder for at øve mig i at gøre rå data til
+            noget, man kan træffe beslutninger ud fra.
           </p>
         </section>
 
         <section class="cv-block" id="experience">
-          <h2 class="cv-block__title">Experience</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Experience</span><span class="da" lang="da">Erfaring</span></h2>
           <ol class="timeline" id="experience-list">
-            <!-- populated by script.js -->
+            <!-- populated by content.js -->
           </ol>
         </section>
 
         <section class="cv-block" id="education">
-          <h2 class="cv-block__title">Education</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Education</span><span class="da" lang="da">Uddannelse</span></h2>
           <ol class="timeline" id="education-list">
-            <!-- populated by script.js -->
+            <!-- populated by content.js -->
           </ol>
         </section>
 
         <section class="cv-block" id="projects">
-          <h2 class="cv-block__title">Selected projects</h2>
+          <h2 class="cv-block__title"><span class="en" lang="en">Selected projects</span><span class="da" lang="da">Udvalgte projekter</span></h2>
           <div class="projects" id="projects-list" data-projects data-detail="false" data-limit="3">
-            <!-- populated by script.js -->
+            <!-- populated by content.js -->
           </div>
           <p class="cv-more">
-            <a href="finance.html#projects-title">All finance projects, in detail</a>
+            <a href="finance.html#projects-title"><span class="en" lang="en">All finance projects, in detail</span><span class="da" lang="da">Alle finansprojekter i detaljer</span></a>
           </p>
         </section>
       </div>
@@ -218,7 +226,7 @@
     </div>
 
     <footer class="cv-footer">
-      <p>Made with <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>. Last updated <span class="mono" id="last-updated"></span>.</p>
+      <p><span class="en" lang="en">Made with</span><span class="da" lang="da">Lavet med</span> <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>. <span class="en" lang="en">Last updated</span><span class="da" lang="da">Sidst opdateret</span> <span class="mono" id="last-updated"></span>.</p>
     </footer>
 
   </main>
@@ -243,7 +251,7 @@
     "@type": "CollegeOrUniversity",
     "name": "University of Copenhagen"
   },
-  "knowsAbout": ["Python", "NumPy", "pandas", "Financial Modelling", "Numerical Methods", "Regression", "Data Analysis", "Excel"],
+  "knowsAbout": ["Python", "NumPy", "pandas", "Financial Modelling", "Open-source intelligence", "Numerical Methods", "Regression", "Data Analysis", "Excel"],
   "sameAs": [
     "https://github.com/AndersBrovang",
     "https://www.linkedin.com/in/abrovang/"
@@ -251,7 +259,7 @@
 }
 </script>
 
-<script src="site.js?v=27"></script>
-<script src="content.js?v=27"></script>
+<script src="site.js?v=28"></script>
+<script src="content.js?v=28"></script>
 </body>
 </html>
