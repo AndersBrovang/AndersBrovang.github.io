@@ -44,8 +44,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
-<link rel="stylesheet" href="finance.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="finance.css?v=29">
 </head>
 <body class="lab-finance">
 
@@ -82,7 +82,7 @@
       <li><a class="site-nav__link" href="index.html">CV</a></li>
       <li><a class="site-nav__link is-active" href="finance.html" aria-current="page"><span class="en" lang="en">Finance</span><span class="da" lang="da">Finans</span></a></li>
       <li><a class="site-nav__link" href="osint.html">OSINT</a></li>
-      <li><a class="site-nav__link" href="fraud.html">Fraud lab</a></li>
+      <li><a class="site-nav__link" href="fraud.html"><span class="en" lang="en">Follow the money</span><span class="da" lang="da">Følg pengene</span></a></li>
       <li><a class="site-nav__link" href="skills.html"><span class="en" lang="en">Skills</span><span class="da" lang="da">Kompetencer</span></a></li>
     </ul>
   </nav>
@@ -91,8 +91,8 @@
 
     <header class="lab__head">
       <h1 class="lab__title"><span class="en" lang="en">A valuation is a stack of assumptions</span><span class="da" lang="da">En værdiansættelse er en stak antagelser</span></h1>
-      <p class="lab__lede en" lang="en">What is a business worth if it earns 100,000 kr. a year? Discounted cash flow (DCF) adds up all future earnings, and counts them for less the further away they are. This surface shows the answer for every combination of growth and discount rate. It is anything but flat.</p>
-      <p class="lab__lede da" lang="da">Hvad er en virksomhed værd, hvis den tjener 100.000 kr. om året? Discounted cash flow (DCF) lægger alle fremtidige indtægter sammen og lader dem tælle mindre, jo længere væk de er. Fladen viser svaret for hver kombination af vækst og diskonteringsrente. Den er alt andet end flad.</p>
+      <p class="lab__lede en" lang="en">What is a business worth if it earns 100,000 kr. a year? Discounted cash flow (DCF) adds up future earnings and counts distant ones for less. Here is the answer for every mix of growth and discount rate.</p>
+      <p class="lab__lede da" lang="da">Hvad er en virksomhed værd, hvis den tjener 100.000 kr. om året? Discounted cash flow (DCF) lægger fremtidige indtægter sammen og lader de fjerne tælle mindre. Her er svaret for hver blanding af vækst og diskonteringsrente.</p>
     </header>
 
     <section class="relief" aria-label="DCF">
@@ -123,15 +123,15 @@
           </label>
           <label class="beta__check"><input type="checkbox" id="s-terminal" checked><span><span class="en" lang="en">Include everything after that (terminal value)</span><span class="da" lang="da">Medtag alt derefter (terminalværdi)</span></span></label>
         </div>
-        <p class="relief__note en" lang="en">The hatched floor is where growth is as high as the discount rate. There the formula has no answer. Same calculation as in my <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>, and tested against it.</p>
-      <p class="relief__note da" lang="da">Det skraverede gulv er dér, hvor væksten er lige så høj som diskonteringsrenten. Der har formlen intet svar. Samme beregning som i mit <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>, og testet mod det.</p>
+        <p class="relief__note en" lang="en">On the hatched floor the formula has no answer. Tested against my <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>.</p>
+      <p class="relief__note da" lang="da">På det skraverede gulv har formlen intet svar. Testet mod mit <a href="https://github.com/AndersBrovang/financial-modelling-dashboard" target="_blank" rel="noopener">Financial Modelling Dashboard</a>.</p>
       </div>
     </section>
 
     <section class="part" aria-labelledby="loan-title">
       <h2 class="part__title" id="loan-title"><span class="en" lang="en">A Danish mortgage, year by year</span><span class="da" lang="da">Et dansk realkreditlån, år for år</span></h2>
-      <p class="part__lede en" lang="en">A Danish mortgage is funded by selling bonds. The bond price decides how much you must borrow to get the money you need: at a price of 98, every 98 kr. in your hand is 100 kr. of debt. On top of the interest you pay the lender a yearly contribution of what you owe.</p>
-      <p class="part__lede da" lang="da">Et realkreditlån bliver betalt af obligationer, der sælges. Kursen afgør, hvor meget du skal låne for at få det beløb, du skal bruge: ved kurs 98 er hver 98 kr. i hånden 100 kr. i gæld. Oven i renten betaler du et årligt bidrag til realkreditinstituttet af det, du skylder.</p>
+      <p class="part__lede en" lang="en">The loan is funded by selling bonds. At a price of 98, every 98 kr. in your hand is 100 kr. of debt. On top comes a yearly contribution to the lender.</p>
+      <p class="part__lede da" lang="da">Lånet finansieres ved at sælge obligationer. Ved kurs 98 er hver 98 kr. i hånden 100 kr. i gæld. Oveni kommer et årligt bidrag til realkreditinstituttet.</p>
       <div class="loan">
         <div class="model__controls">
           <label class="model__field">
@@ -163,14 +163,14 @@
         </div>
       </div>
       <p class="loan__words" id="m-words"></p>
-      <p class="loan__note en" lang="en">An illustration of the mechanics, not an offer: the numbers are examples, and tax relief, fees and refinancing are left out.</p>
-      <p class="loan__note da" lang="da">En illustration af mekanikken, ikke et tilbud: tallene er eksempler, og skattefradrag, gebyrer og refinansiering er ikke med.</p>
+      <p class="loan__note en" lang="en">Example numbers, not an offer. Tax relief, fees and refinancing are left out.</p>
+      <p class="loan__note da" lang="da">Eksempler, ikke et tilbud. Skattefradrag, gebyrer og refinansiering er ikke med.</p>
     </section>
 
     <section class="part" id="model" aria-labelledby="dcf-title">
-      <h2 class="part__title" id="dcf-title"><span class="en" lang="en">Inside the DCF, and what happens without certainty</span><span class="da" lang="da">Inde i DCF-modellen, og hvad der sker uden sikkerhed</span></h2>
-      <p class="part__lede en" lang="en">The pale bars are the money each year. The dark ones are what that money is worth today. Here only the forecast years count, with no terminal value.</p>
-      <p class="part__lede da" lang="da">De lyse søjler er pengene hvert år. De mørke er, hvad de penge er værd i dag. Her tæller kun prognoseårene, uden terminalværdi.</p>
+      <h2 class="part__title" id="dcf-title"><span class="en" lang="en">Inside the DCF</span><span class="da" lang="da">Inde i DCF-modellen</span></h2>
+      <p class="part__lede en" lang="en">Pale bars are the money each year. Dark bars are what it is worth today. No terminal value here.</p>
+      <p class="part__lede da" lang="da">Lyse søjler er pengene hvert år. Mørke søjler er, hvad de er værd i dag. Her er ingen terminalværdi.</p>
       <div class="model model--wide">
         <div class="model__controls">
           <label class="model__field">
@@ -196,9 +196,9 @@
         </figure>
       </div>
       <div class="sim">
-        <h3 class="sim__title"><span class="en" lang="en">The same model, 500 times</span><span class="da" lang="da">Den samme model, 500 gange</span></h3>
-        <p class="sim__lede en" lang="en">Growth never lands on the same rate every year. Here each year's growth is drawn at random around it, again and again. This is called a Monte Carlo simulation, and it turns one number into a range.</p>
-      <p class="sim__lede da" lang="da">Væksten rammer aldrig den samme sats hvert år. Her trækkes hvert års vækst tilfældigt omkring den, igen og igen. Det kaldes en Monte Carlo-simulation, og den gør ét tal til et spænd.</p>
+        <h3 class="sim__title"><span class="en" lang="en">The same model, many times</span><span class="da" lang="da">Den samme model, mange gange</span></h3>
+        <p class="sim__lede en" lang="en">Growth is never the same every year. Here it is drawn at random, again and again, so one number becomes a range. This is a Monte Carlo simulation.</p>
+      <p class="sim__lede da" lang="da">Væksten er aldrig den samme hvert år. Her trækkes den tilfældigt, igen og igen, så ét tal bliver til et spænd. Det er en Monte Carlo-simulation.</p>
         <div class="sim__controls">
           <label class="model__field sim__field">
             <span class="model__label"><span class="en" lang="en">How much growth varies</span><span class="da" lang="da">Hvor meget væksten svinger</span><output class="model__value mono" for="in-vol" id="out-vol"></output></span>
@@ -216,15 +216,15 @@
           <div class="sim__stat sim__stat--median"><dt><span class="en" lang="en">Half end below</span><span class="da" lang="da">Halvdelen ender under</span></dt><dd class="mono" id="sim-p50" aria-live="polite"></dd></div>
           <div class="sim__stat"><dt><span class="en" lang="en">One in ten ends above</span><span class="da" lang="da">Hver tiende ender over</span></dt><dd class="mono" id="sim-p90"></dd></div>
         </dl>
-        <p class="sim__note en" lang="en">Set the variation to zero and all three numbers become the single answer above. That is how I check the simulation.</p>
-      <p class="sim__note da" lang="da">Sæt udsvinget til nul, og alle tre tal bliver til det ene svar ovenfor. Sådan kontrollerer jeg simulationen.</p>
+        <p class="sim__note en" lang="en">Set the variation to zero, and all three match the answer above.</p>
+      <p class="sim__note da" lang="da">Sæt udsvinget til nul, og alle tre rammer svaret ovenfor.</p>
       </div>
     </section>
 
     <section class="part" id="beta" aria-labelledby="beta-title">
       <h2 class="part__title" id="beta-title"><span class="en" lang="en">Beta is an estimate, not a fact</span><span class="da" lang="da">Beta er et skøn, ikke en kendsgerning</span></h2>
-      <p class="part__lede en" lang="en">Beta says how strongly a share moves with the market. It is the slope of a line through past returns, so it is uncertain. Choose the true beta, add noise, and see how close the line gets. The dashed line is the truth, and the solid one is the estimate.</p>
-      <p class="part__lede da" lang="da">Beta siger, hvor kraftigt en aktie bevæger sig med markedet. Det er hældningen på en linje gennem tidligere afkast, så den er usikker. Vælg den sande beta, tilføj støj, og se, hvor tæt linjen kommer på. Den stiplede linje er sandheden, og den optrukne er skønnet.</p>
+      <p class="part__lede en" lang="en">Beta says how strongly a share moves with the market. It is the slope of a line through past returns. Add noise, and see how far the estimate drifts from the truth.</p>
+      <p class="part__lede da" lang="da">Beta siger, hvor kraftigt en aktie bevæger sig med markedet. Det er hældningen på en linje gennem tidligere afkast. Tilføj støj, og se, hvor langt skønnet kommer fra sandheden.</p>
       <div class="model model--wide beta">
         <div class="model__controls">
           <label class="model__field">
@@ -257,8 +257,8 @@
         <div class="sim__stat"><dt><span class="en" lang="en">95% interval</span><span class="da" lang="da">95 %-interval</span></dt><dd class="mono" id="beta-interval"></dd></div>
         <div class="sim__stat"><dt><span class="en" lang="en">R², the share the market explains</span><span class="da" lang="da">R², den del markedet forklarer</span></dt><dd class="mono" id="beta-r2"></dd></div>
       </dl>
-      <p class="sim__note en" lang="en">With 15 observations the estimate often misses by a lot. A beta without a sample size behind it says very little. Same method as in my <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regression project</a>.</p>
-      <p class="sim__note da" lang="da">Med 15 observationer rammer skønnet ofte langt ved siden af. En beta uden antal observationer siger meget lidt. Samme metode som i mit <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regressionsprojekt</a>.</p>
+      <p class="sim__note en" lang="en">With 15 observations the estimate often misses by a lot. Same method as in my <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regression project</a>.</p>
+      <p class="sim__note da" lang="da">Med 15 observationer rammer skønnet ofte langt ved siden af. Samme metode som i mit <a href="https://github.com/AndersBrovang/slr" target="_blank" rel="noopener">regressionsprojekt</a>.</p>
     </section>
 
     <section class="part" aria-labelledby="projects-title">
@@ -268,8 +268,8 @@
 
     <section class="part" aria-labelledby="maths-title">
       <h2 class="part__title" id="maths-title"><span class="en" lang="en">The maths underneath</span><span class="da" lang="da">Matematikken nedenunder</span></h2>
-      <p class="part__lede en" lang="en">Small programs that do by hand what a library would normally hide, so I can see where they break.</p>
-      <p class="part__lede da" lang="da">Små programmer, der gør i hånden, hvad et bibliotek normalt skjuler, så jeg kan se, hvor de går i stykker.</p>
+      <p class="part__lede en" lang="en">Small programs that do by hand what a library normally hides.</p>
+      <p class="part__lede da" lang="da">Små programmer, der gør i hånden, hvad et bibliotek normalt skjuler.</p>
       <div class="projects projects--wide" data-projects data-group="numerical"></div>
     </section>
 
@@ -281,10 +281,10 @@
 
 </div>
 
-<script src="site.js?v=28"></script>
-<script src="content.js?v=28"></script>
-<script src="models.js?v=28"></script>
-<script src="finance-models.js?v=28"></script>
-<script src="finance.js?v=28"></script>
+<script src="site.js?v=29"></script>
+<script src="content.js?v=29"></script>
+<script src="models.js?v=29"></script>
+<script src="finance-models.js?v=29"></script>
+<script src="finance.js?v=29"></script>
 </body>
 </html>

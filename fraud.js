@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------
-// Fraud lab page. Draws the month from fraud-engine.js and lets the
+// Follow the money, page. Draws the month from fraud-engine.js and lets the
 // visitor work the cases. No detection logic lives here.
 // ---------------------------------------------------------------
 (function () {
@@ -203,7 +203,7 @@
       ? say(`${cases.size} ${cases.size === 1 ? "case" : "cases"} to review`, `${cases.size} ${cases.size === 1 ? "sag" : "sager"} til gennemgang`)
       : say("Nothing flagged yet", "Intet markeret endnu");
     $("queue-hint").textContent = cases.size
-      ? say("You are the analyst. Open a case, then escalate or close it.", "Du er analytikeren. Åbn en sag, og send den videre eller luk den.")
+      ? say("You are the analyst. Escalate or close each case.", "Du er analytikeren. Send hver sag videre, eller luk den.")
       : say("Cases show up here as the month plays.", "Sager dukker op her, mens måneden spiller.");
     $("queue").innerHTML = Array.from(cases, ([key, list]) => {
       const mine = list.find((a) => a.account === chosen), a = mine || list[0];
@@ -228,8 +228,8 @@
   function storyOf(alert) {
     const flag = alert.flags[0], id = label(alert.account), first = flag.payments[0], last = flag.payments[flag.payments.length - 1];
     if (alert.rule === "structuring") return say(
-      `${id} made ${flag.payments.length} payments between 8,000 and 10,000 kr. within a week. Payments of 10,000 kr. or more would have been reported.`,
-      `${id} lavede ${flag.payments.length} betalinger mellem 8.000 og 10.000 kr. på en uge. Betalinger på 10.000 kr. eller mere ville være blevet indberettet.`);
+      `${id} made ${flag.payments.length} payments of 8,000 to 10,000 kr. in a week, just under the limit.`,
+      `${id} lavede ${flag.payments.length} betalinger på 8.000 til 10.000 kr. på en uge, lige under grænsen.`);
     if (alert.rule === "fanin") {
       const senders = new Set(flag.payments.filter((p) => p.to === alert.account).map((p) => p.from)).size;
       return say(`${senders} accounts paid ${id} within three days, and then the money moved on.`, `${senders} konti betalte til ${id} på tre dage, og så røg pengene videre.`);
@@ -283,7 +283,7 @@
       <td><span class="mono">${percent(step.chance)}</span><span class="odds__bar"><i style="width:${Math.max(1.5, step.chance * 100)}%"></i></span></td></tr>`;
     const rows = steps.map((step, i) => {
       if (i === 0) return row("", say("Any account, before looking", "En tilfældig konto, før man kigger"), say(`Assumes 1 in ${formatNumber(rarity)} accounts launders money`, `Antager, at 1 ud af ${formatNumber(rarity)} konti hvidvasker`), step);
-      if (i === 1) return row("is-money", say("The alert itself", "Selve alarmen"), say("How much more often launderers are flagged than others", "Hvor meget oftere hvidvaskere bliver markeret end andre"), step);
+      if (i === 1) return row("is-money", say("The alert itself", "Selve alarmen"), say("Launderers are flagged this much more often", "Så meget oftere bliver hvidvaskere markeret"), step);
       const f = step.finding;
       return row(own ? "is-money" : "is-osint", tr(f.text), `${tr(f.source)}, ${say("rated", "vurderet til")} ${f.grade}`, step);
     }).join("");
@@ -303,15 +303,15 @@
       <div>
       <h3>${own ? say("What the bank already knows", "Hvad banken allerede ved") : say("What the open sources add", "Hvad de åbne kilder tilføjer")}</h3>
       <p>${own
-        ? say("This is a private person, so nothing is looked up in open sources. Only businesses are.", "Det er en privatperson, så der bliver ikke slået noget op i åbne kilder. Det gør der kun om virksomheder.")
-        : say("Each finding moves the probability up or down. The rating is a letter for the source and a number for the claim, where A1 is best.", "Hvert fund flytter sandsynligheden op eller ned. Vurderingen er et bogstav for kilden og et tal for påstanden, hvor A1 er bedst.")}</p>
+        ? say("A private person, so open sources are not searched.", "En privatperson, så der søges ikke i åbne kilder.")
+        : say("Rated with a letter for the source and a number for the claim. A1 is best.", "Vurderet med et bogstav for kilden og et tal for påstanden. A1 er bedst.")}</p>
       <table class="odds"><thead><tr><th scope="col">${say("Finding", "Fund")}</th><th scope="col">${say("Weight", "Vægt")}</th><th scope="col">${say("Chance of laundering", "Chance for hvidvask")}</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="odds__sum">${end > 0.5
         ? say("More likely than not. That is a reason to escalate, not a verdict.", "Mere sandsynligt end ikke. Det er en grund til at sende sagen videre, ikke en dom.")
         : say(`Now ${percent(end)}. A flag is a question, not an answer.`, `Nu ${percent(end)}. En alarm er et spørgsmål, ikke et svar.`)}</p>
       <details class="odds__how"><summary>${say("How the weights work", "Sådan virker vægtene")}</summary><p>${say(
-        "This is Bayes' rule. A weight of ×5 means the finding turns up five times as often for launderers as for others. The odds are multiplied by each weight in turn. Findings from weaker sources are pulled towards ×1, which changes nothing.",
-        "Det er Bayes' regel. En vægt på ×5 betyder, at fundet dukker op fem gange så ofte hos hvidvaskere som hos andre. Oddsene ganges med hver vægt efter tur. Fund fra svagere kilder trækkes mod ×1, som ikke ændrer noget.")}</p></details>
+        "This is Bayes' rule. ×5 means the finding is five times as common among launderers. Each weight is multiplied onto the odds. Weak sources are pulled towards ×1, which changes nothing.",
+        "Det er Bayes' regel. ×5 betyder, at fundet er fem gange så almindeligt hos hvidvaskere. Hver vægt ganges på oddsene. Svage kilder trækkes mod ×1, som ikke ændrer noget.")}</p></details>
       </div>`;
     if (held) { const again = host.querySelector(`[data-do="${held}"]`); if (again) again.focus(); }
   }
@@ -340,8 +340,8 @@
     $("grade").innerHTML = [
       [share(s.precision), say("of flagged accounts were laundering (precision)", "af de markerede konti hvidvaskede (precision)")],
       [share(s.recall), say("of launderers were caught (recall)", "af hvidvaskerne blev fanget (recall)")],
-      [s.falseAlarms, say("false alarms: ordinary accounts, flagged", "falske alarmer: almindelige konti, markeret")],
-      [s.missed, say("missed: launderers nobody flagged", "overset: hvidvaskere, ingen markerede")],
+      [s.falseAlarms, say("false alarms", "falske alarmer")],
+      [s.missed, say("launderers missed", "hvidvaskere overset")],
     ].map(([value, text]) => `<div><dt>${text}</dt><dd>${value}</dd></div>`).join("");
   }
 
@@ -352,8 +352,8 @@
     $("rare-out").textContent = formatNumber(rarity);
     $("rare").setAttribute("aria-valuetext", formatNumber(rarity));
     $("rare-sum").innerHTML = say(
-      `Of 100 alerts, <strong>${hits ? "about " + hits : "fewer than 1"}</strong> would be laundering. The other ${hits ? 100 - hits : "99 or more"} are ordinary people and companies.`,
-      `Af 100 alarmer ville <strong>${hits ? "cirka " + hits : "færre end 1"}</strong> være hvidvask. De andre ${hits ? 100 - hits : "99 eller flere"} er almindelige mennesker og virksomheder.`);
+      `Of 100 alerts, <strong>${hits ? "about " + hits : "fewer than 1"}</strong> would be laundering. The rest are ordinary customers.`,
+      `Af 100 alarmer ville <strong>${hits ? "cirka " + hits : "færre end 1"}</strong> være hvidvask. Resten er almindelige kunder.`);
     $("rare-grid").setAttribute("aria-label", say(`100 alerts, of which ${hits} are laundering`, `100 alarmer, hvoraf ${hits} er hvidvask`));
     $("rare-grid").innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < hits ? "is-hit" : ""}"></i>`).join("");
   }

@@ -60,6 +60,7 @@
 @media (max-width: 620px){
   #surface{ height: 330px; }
   .loan__facts{ grid-template-columns: 1fr; gap: 14px; }
+  .m-axis{ font-size: 23px; } /* the chart is drawn at half size here */
 }
 @media print{
   .relief__turn, .loan__year, .btn{ display: none !important; }

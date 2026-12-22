@@ -62,14 +62,14 @@ const CREDIBILITY = {
 
 // First note whose cells include the chosen one is shown.
 const GRADE_NOTES = [
-  { cells: /^F6$/, text: ["Where most things found online start: an unknown source and an unchecked claim. Not useless, just not evidence yet.", "Her starter det meste, man finder på nettet: en ukendt kilde og en ukontrolleret påstand. Ikke ubrugeligt, bare ikke bevis endnu."] },
-  { cells: /^[AB][45]$/, text: ["A good source with a claim that does not fit. Good sources are wrong sometimes, and are misquoted more often. Find the original before using it.", "En god kilde med en påstand, der ikke passer. Gode kilder tager fejl indimellem og bliver oftere fejlciteret. Find originalen, før du bruger den."] },
-  { cells: /^[DE]1$/, text: ["A poor source that happens to be right. Others confirm the claim, so cite them instead.", "En dårlig kilde, der tilfældigvis har ret. Andre bekræfter påstanden, så henvis til dem i stedet."] },
-  { cells: /^[A-C]1$/, text: ["As good as it gets. Check once that the confirming sources are independent, and not all repeating the same one.", "Så godt, som det bliver. Tjek en ekstra gang, at de bekræftende kilder er uafhængige og ikke gentager den samme."] },
-  { cells: /^[A-C][23]$/, text: ["Good enough to act on carefully, and to say out loud that it is not confirmed.", "Godt nok til at handle forsigtigt på, og til at sige højt, at det ikke er bekræftet."] },
-  { cells: /^F[1-5]$/, text: ["Nothing is known about the source, so the claim has to stand on its own. What else points the same way?", "Man ved intet om kilden, så påstanden må stå alene. Hvad peger ellers i samme retning?"] },
-  { cells: /^[A-E]6$/, text: ["The source has a record, but this claim cannot be checked. Keep it apart from what is known.", "Kilden har et ry, men påstanden kan ikke efterprøves. Hold den adskilt fra det, man ved."] },
-  { cells: /./, text: ["Weak on both counts. It can suggest where to look next, but should not carry a conclusion.", "Svag på begge punkter. Den kan vise, hvor man skal lede videre, men bør ikke bære en konklusion."] },
+  { cells: /^F6$/, text: ["An unknown source and an unchecked claim. Most things found online start here.", "En ukendt kilde og en ukontrolleret påstand. Her starter det meste, man finder på nettet."] },
+  { cells: /^[AB][45]$/, text: ["A good source, but the claim does not fit. It may be misquoted. Find the original.", "En god kilde, men påstanden passer ikke. Den kan være fejlciteret. Find originalen."] },
+  { cells: /^[DE]1$/, text: ["A poor source that happens to be right. Cite the ones that confirm it instead.", "En dårlig kilde, der tilfældigvis har ret. Henvis til dem, der bekræfter den."] },
+  { cells: /^[A-C]1$/, text: ["As good as it gets. Check that the confirming sources are independent.", "Så godt, som det bliver. Tjek, at de bekræftende kilder er uafhængige."] },
+  { cells: /^[A-C][23]$/, text: ["Good enough to act on carefully. Say that it is not confirmed.", "Godt nok til at handle forsigtigt på. Sig, at det ikke er bekræftet."] },
+  { cells: /^F[1-5]$/, text: ["Nothing is known about the source. What else points the same way?", "Man ved intet om kilden. Hvad peger ellers i samme retning?"] },
+  { cells: /^[A-E]6$/, text: ["The claim cannot be checked. Keep it apart from what is known.", "Påstanden kan ikke efterprøves. Hold den adskilt fra det, man ved."] },
+  { cells: /./, text: ["Weak. It can show where to look next, but cannot carry a conclusion.", "Svagt. Det kan vise, hvor man skal lede videre, men ikke bære en konklusion."] },
 ];
 
 if (typeof module !== "undefined" && module.exports) {

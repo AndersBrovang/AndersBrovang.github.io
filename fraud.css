@@ -1,4 +1,4 @@
-/* Fraud lab. Shared layout and the three colours are in style.css. */
+/* Follow the money. Shared layout and the three colours are in style.css. */
 
 /* ---------- The stage ---------- */
 .stage{ display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 36px; margin-top: 30px; }
@@ -72,8 +72,8 @@
 .rules p{ margin: 0; font-size: 0.95rem; max-width: 62ch; }
 .rules .rules__rate{ margin-top: 6px; }
 .rules__base{ grid-column: 1 / -1; font-size: 0.86rem !important; }
-.limits{ margin-top: 30px; }
-.limits p{ max-width: 68ch; margin: 0 0 12px; }
+.limits{ margin: 30px 0 0; padding-left: 1.1em; max-width: 68ch; color: var(--ink-soft); }
+.limits li{ margin-bottom: 8px; }
 
 /* ---------- Case file ---------- */
 .case{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 52px; margin-top: 40px; }

@@ -1,4 +1,4 @@
-// Measures the fraud lab's rules over 1,000 simulated months and prints
+// Measures the detection rules over 1,000 simulated months and prints
 // fraud-rates.js. Run after any change to fraud-engine.js:
 //   node tests/measure-fraud.js > fraud-rates.js
 // Seeds 5001 to 6000 were never looked at while the rules were written.
