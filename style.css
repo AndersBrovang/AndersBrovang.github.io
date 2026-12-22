@@ -70,6 +70,16 @@ a:focus-visible{
 /* A jumped-to section should not sit flush against the viewport edge. */
 [id]{ scroll-margin-top: 28px; }
 
+/* ---------- Languages ---------- */
+/* Both languages are in the page; this shows one of them. */
+html:not([data-lang="da"]) .da,
+html[data-lang="da"] .en{ display: none !important; }
+
+.visually-hidden{
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
 /* ---------- Skip link ---------- */
 .skip-link{
   position: absolute;

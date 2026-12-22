@@ -1,0 +1,162 @@
+/* Fraud lab. Finance green carries the money, OSINT violet carries what
+   open sources say, and red is reserved for "flagged for review", which
+   always comes with a diamond shape and never relies on colour alone. */
+:root{
+  --finance: #0B7A5E;
+  --osint: #5A4FC0;
+  --osint-wash: rgba(90, 79, 192, 0.07);
+  --flag: #C8452A;
+  --flag-wash: rgba(200, 69, 42, 0.07);
+}
+:root[data-theme="dark"]{
+  --finance: #2F9A7E;
+  --osint: #7F87E0;
+  --osint-wash: rgba(127, 135, 224, 0.13);
+  --flag: #D9603F;
+  --flag-wash: rgba(217, 96, 63, 0.13);
+}
+
+.lab{ max-width: 1240px; margin: 0 auto; padding: 60px 40px 72px; width: 100%; }
+.lab__title{
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04;
+  letter-spacing: -0.022em; margin: 0 0 16px; text-wrap: balance;
+}
+.lab__note{ margin: 10px 0 0; max-width: 68ch; color: var(--ink-soft); font-size: 0.93rem; }
+.lab__lede{ margin: 0; max-width: 68ch; color: var(--ink-soft); font-size: 1.04rem; }
+
+/* ---------- The stage ---------- */
+.stage{ display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 36px; margin-top: 30px; }
+.stage__net{ min-width: 0; }
+#net{ display: block; width: 100%; height: 580px; touch-action: pan-y; cursor: pointer; }
+
+.key{ list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; font-size: 0.82rem; color: var(--ink-soft); }
+.key li{ display: flex; align-items: center; gap: 7px; }
+.key svg{ width: 14px; height: 14px; }
+.key__private{ fill: var(--ink-soft); }
+.key__business{ fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.key__flag{ fill: var(--flag); }
+.key__money{ fill: var(--finance); }
+
+.tape{ display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.tape button, .case button, .verdict button{
+  font: 500 0.88rem var(--font-body); color: var(--ink); background: none;
+  border: 1px solid var(--ink-soft); border-radius: var(--radius);
+  padding: 8px 15px; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.tape button:hover, .case button:hover, .verdict button:hover, .case button[aria-pressed="true"]{ background: var(--ink); color: var(--paper); }
+.tape .tape__play, .verdict button{ background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: 74px; }
+.tape button:focus-visible, .case button:focus-visible, .verdict button:focus-visible, .queue button:focus-visible, .lab input:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.tape__track{ position: relative; flex: 1; height: 46px; min-width: 0; }
+.tape__track svg{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.tape__track input{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.tape__track:focus-within{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.tape__day{ font-size: 0.88rem; min-width: 5.5em; }
+
+/* ---------- Alert queue ---------- */
+.queue__title{ font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; margin: 6px 0 4px; line-height: 1.2; }
+.queue__hint{ margin: 0 0 14px; font-size: 0.86rem; color: var(--ink-soft); }
+.queue__list{ list-style: none; margin: 0; padding: 0; max-height: 590px; overflow-y: auto; }
+.queue button{
+  display: grid; grid-template-columns: 3.7em 1fr auto; gap: 1px 10px; width: 100%; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line);
+  padding: 10px 10px 11px; cursor: pointer;
+}
+.queue button:hover{ background: var(--paper-alt); }
+.queue button[aria-pressed="true"]{ background: var(--flag-wash); box-shadow: inset 3px 0 0 var(--flag); }
+.queue__id{ font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; padding-top: 1px; }
+.queue__rule{ font-size: 0.93rem; }
+.queue__score{ font-family: var(--font-mono); font-size: 0.86rem; padding-top: 1px; }
+.queue__when{ grid-column: 2; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* ---------- The visitor's own score ---------- */
+.verdict{ display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; padding: 14px 18px; background: var(--paper-alt); border-radius: var(--radius); }
+.verdict[hidden], .case[hidden]{ display: none; }
+.verdict p{ margin: 0; }
+
+/* ---------- Scoreboard ---------- */
+.part{ margin-top: 60px; padding-top: 34px; border-top: 1px solid var(--line); }
+.part__title{ font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.14; margin: 0 0 14px; text-wrap: balance; }
+.part p{ color: var(--ink-soft); }
+.part p strong{ color: var(--ink); }
+.grade{ display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: start; margin-top: 22px; }
+.grade__dial{ display: block; font-size: 0.93rem; }
+.grade__dial input{ display: block; width: 100%; accent-color: var(--flag); margin-top: 10px; }
+.grade__facts{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 0; }
+.grade__facts div{ display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.grade__facts dt{ font-size: 0.86rem; color: var(--ink-soft); line-height: 1.35; }
+.grade__facts dd{ margin: 0; font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1.15; }
+
+/* ---------- Base rate ---------- */
+.rare{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 52px; align-items: center; }
+.rare p{ margin: 0 0 20px; max-width: 58ch; }
+.rare .rare__sum{ margin: 20px 0 0; }
+.rare__grid{ display: grid; grid-template-columns: repeat(20, 1fr); gap: 10px 6px; }
+.rare__grid i{ aspect-ratio: 1; max-width: 18px; rotate: 45deg; border: 1.5px solid var(--ink-soft); opacity: 0.55; scale: 0.78; }
+.rare__grid .is-hit{ background: var(--flag); border-color: var(--flag); opacity: 1; }
+
+/* ---------- Rules ---------- */
+.rules{ display: grid; grid-template-columns: 1fr 1fr; gap: 26px 52px; margin-top: 22px; }
+.rules h3{ font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.rules p{ margin: 0; font-size: 0.95rem; max-width: 62ch; }
+.rules .rules__rate{ margin-top: 6px; }
+.rules__base{ grid-column: 1 / -1; font-size: 0.86rem !important; }
+.limits{ margin-top: 30px; }
+.limits p{ max-width: 68ch; margin: 0 0 12px; }
+
+/* ---------- Case file ---------- */
+.case{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 52px; margin-top: 40px; }
+.case h2{ font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.12; margin: 0 0 10px; }
+.case h3{ font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.case p{ margin: 0 0 14px; color: var(--ink-soft); }
+.case__pay{ width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 20px; }
+.case__pay td{ padding: 7px 0; border-top: 1px solid var(--line); }
+.case__pay td:last-child{ text-align: right; }
+.case__do{ display: flex; gap: 10px; }
+
+.odds{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.odds th{ font-weight: 500; font-size: 0.82rem; color: var(--ink-soft); text-align: left; padding: 0 12px 8px 0; }
+.odds td{ border-top: 1px solid var(--line); padding: 10px 12px 10px 0; vertical-align: top; }
+.odds td:nth-child(n+2), .odds th:nth-child(n+2){ text-align: right; white-space: nowrap; }
+.odds td:last-child, .odds th:last-child{ padding-right: 0; }
+.odds small{ display: block; color: var(--ink-soft); font-size: 0.8rem; }
+.odds__bar{ display: block; height: 5px; width: 128px; background: var(--paper-alt); border-radius: 2px; margin: 7px 0 0 auto; }
+.odds__bar i{ display: block; height: 100%; border-radius: 2px; background: var(--ink-soft); }
+.odds .is-osint i{ background: var(--osint); }
+.odds .is-money i{ background: var(--finance); }
+.odds .is-repeat{ color: var(--ink-soft); }
+.case .odds__sum{ margin: 16px 0 8px; color: var(--ink); }
+.odds__how summary{ cursor: pointer; font-size: 0.9rem; color: var(--ink-soft); }
+.odds__how p{ margin: 8px 0 0; font-size: 0.92rem; }
+
+@media (max-width: 1080px){
+  .stage, .case, .rare{ grid-template-columns: 1fr; gap: 30px; }
+  .grade{ grid-template-columns: 1fr; gap: 24px; }
+  .queue__list{ max-height: none; }
+}
+@media (max-width: 620px){
+  .lab{ padding: 48px 20px 56px; }
+  #net{ height: 380px; }
+  .grade__facts{ grid-template-columns: 1fr 1fr; }
+  .rules{ grid-template-columns: 1fr; }
+  .rare__grid{ grid-template-columns: repeat(10, 1fr); }
+  .tape{ flex-wrap: wrap; gap: 12px; }
+  .tape__track{ order: 3; flex: 1 0 100%; }
+  .tape__day{ order: 4; flex: 1; }
+  #pace, #reseed{ order: 1; }
+
+  /* The three columns do not fit, so each finding becomes two lines. */
+  .odds thead{ display: none; }
+  .odds tr{ display: grid; grid-template-columns: 1fr auto; column-gap: 14px; border-top: 1px solid var(--line); padding: 11px 0; }
+  .odds td{ border: 0; padding: 0; }
+  .odds td:first-child{ grid-column: 1 / -1; }
+  .odds td:nth-child(2){ text-align: left; padding-top: 6px; }
+  .odds td:nth-child(3){ padding-top: 6px; display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; }
+  .odds__bar{ margin: 0; }
+}
+@media print{
+  .tape, .queue__hint, .case__do, .verdict, .grade__dial input{ display: none !important; }
+  .lab{ max-width: none; padding: 0; }
+  #net, .odds__bar i, .rare__grid i{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .case, .part{ break-inside: avoid; }
+}
