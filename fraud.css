@@ -1,0 +1,119 @@
+/* Fraud lab. Finance green carries the money, OSINT violet carries what
+   open sources say, and red is reserved for "flagged for review", which
+   always comes with a diamond shape and never relies on colour alone. */
+:root{
+  --finance: #0B7A5E;
+  --osint: #5A4FC0;
+  --osint-wash: rgba(90, 79, 192, 0.07);
+  --flag: #C8452A;
+  --flag-wash: rgba(200, 69, 42, 0.07);
+}
+:root[data-theme="dark"]{
+  --finance: #2F9A7E;
+  --osint: #7F87E0;
+  --osint-wash: rgba(127, 135, 224, 0.13);
+  --flag: #D9603F;
+  --flag-wash: rgba(217, 96, 63, 0.13);
+}
+
+.visually-hidden{
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.lab{ max-width: 1240px; margin: 0 auto; padding: 60px 40px 72px; width: 100%; }
+.lab__title{
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04;
+  letter-spacing: -0.022em; margin: 0 0 16px; text-wrap: balance;
+}
+.lab__lede{ margin: 0; max-width: 68ch; color: var(--ink-soft); font-size: 1.04rem; }
+
+/* ---------- The stage ---------- */
+.stage{ display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 36px; margin-top: 30px; }
+.stage__net{ min-width: 0; }
+#net{ display: block; width: 100%; height: 580px; touch-action: pan-y; cursor: pointer; }
+
+.key{ list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; font-size: 0.82rem; color: var(--ink-soft); }
+.key li{ display: flex; align-items: center; gap: 7px; }
+.key svg{ width: 14px; height: 14px; }
+.key__private{ fill: var(--ink-soft); }
+.key__business{ fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.key__flag{ fill: var(--flag); }
+.key__money{ fill: var(--finance); }
+
+.tape{ display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.tape button, .case button{
+  font: 500 0.88rem var(--font-body); color: var(--ink); background: none;
+  border: 1px solid var(--ink-soft); border-radius: var(--radius);
+  padding: 8px 15px; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.tape button:hover, .case button:hover{ background: var(--ink); color: var(--paper); }
+.tape .tape__play, .case .case__up{ background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: 74px; }
+.tape button:focus-visible, .case button:focus-visible, .queue button:focus-visible, .lab input:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.tape__track{ position: relative; flex: 1; height: 46px; min-width: 0; }
+.tape__track svg{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.tape__track input{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.tape__track:focus-within{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.tape__day{ font-size: 0.88rem; min-width: 5.5em; }
+
+/* ---------- Alert queue ---------- */
+.queue__title{ font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; margin: 6px 0 12px; line-height: 1.2; }
+.queue__list{ list-style: none; margin: 0; padding: 0; max-height: 620px; overflow-y: auto; }
+.queue button{
+  display: grid; grid-template-columns: 3.7em 1fr auto; gap: 1px 10px; width: 100%; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line);
+  padding: 10px 10px 11px; cursor: pointer;
+}
+.queue button:hover{ background: var(--paper-alt); }
+.queue button[aria-pressed="true"]{ background: var(--flag-wash); box-shadow: inset 3px 0 0 var(--flag); }
+.queue__id{ font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; padding-top: 1px; }
+.queue__rule{ font-size: 0.93rem; }
+.queue__score{ font-family: var(--font-mono); font-size: 0.86rem; padding-top: 1px; }
+.queue__when{ grid-column: 2; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* ---------- Scoreboard ---------- */
+.grade{
+  display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: center;
+  margin-top: 34px; padding: 22px 0; border-block: 1px solid var(--line);
+}
+.grade__dial{ font-size: 0.93rem; }
+.grade__dial input{ width: 100%; accent-color: var(--flag); margin-top: 8px; }
+.grade__facts{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 0; }
+.grade__facts div{ display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.grade__facts dt{ font-size: 0.86rem; color: var(--ink-soft); line-height: 1.35; }
+.grade__facts dd{ margin: 0; font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1.15; }
+
+/* ---------- Case file ---------- */
+.case{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 52px; margin-top: 40px; }
+.case h2{ font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.12; margin: 0 0 10px; }
+.case h3{ font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.case p{ margin: 0 0 14px; color: var(--ink-soft); }
+.case__pay{ width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 20px; }
+.case__pay td{ padding: 7px 0; border-top: 1px solid var(--line); }
+.case__pay td:last-child{ text-align: right; }
+.case__do{ display: flex; gap: 10px; }
+
+.odds{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.odds th{ font-weight: 500; font-size: 0.82rem; color: var(--ink-soft); text-align: left; padding: 0 12px 8px 0; }
+.odds td{ border-top: 1px solid var(--line); padding: 10px 12px 10px 0; vertical-align: top; }
+.odds td:nth-child(n+2), .odds th:nth-child(n+2){ text-align: right; white-space: nowrap; }
+.odds td:last-child, .odds th:last-child{ padding-right: 0; }
+.odds small{ display: block; color: var(--ink-soft); font-size: 0.8rem; }
+.odds__bar{ display: block; height: 5px; width: 128px; background: var(--paper-alt); border-radius: 2px; margin: 7px 0 0 auto; }
+.odds__bar i{ display: block; height: 100%; border-radius: 2px; background: var(--ink-soft); }
+.odds .is-osint i{ background: var(--osint); }
+.odds .is-money i{ background: var(--finance); }
+.odds .is-skipped{ color: var(--ink-soft); }
+.odds__sum{ margin-top: 16px !important; color: var(--ink) !important; }
+
+@media (max-width: 1080px){
+  .stage, .case{ grid-template-columns: 1fr; gap: 30px; }
+  .grade{ grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 620px){
+  .lab{ padding: 72px 20px 56px; }
+  #net{ height: 380px; }
+  .grade__facts{ grid-template-columns: 1fr 1fr; }
+  .tape{ flex-wrap: wrap; } .tape__track{ order: 3; flex-basis: 100%; }
+}
