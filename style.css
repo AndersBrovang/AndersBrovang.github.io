@@ -117,6 +117,7 @@ html[data-lang="da"] .en{ display: none !important; }
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
+.util-btn--lang{ width: auto; border-radius: 19px; padding: 0 15px; font: 500 0.86rem var(--font-body); }
 .util-btn:hover{ border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
 .util-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .icon{ width: 17px; height: 17px; }
@@ -404,19 +405,6 @@ html[data-lang="da"] .en{ display: none !important; }
 
 /* ---------- Skills ---------- */
 .skills{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 17px; }
-.skill__row{ --delay: 0s; }
-.js .skill__row{
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease var(--delay), transform 0.5s ease var(--delay);
-}
-.js .skill__row.is-visible{ opacity: 1; transform: translateY(0); }
-.skill__row:nth-child(1){ --delay: 0s; }
-.skill__row:nth-child(2){ --delay: 0.07s; }
-.skill__row:nth-child(3){ --delay: 0.14s; }
-.skill__row:nth-child(4){ --delay: 0.21s; }
-.skill__row:nth-child(5){ --delay: 0.28s; }
-.skill__row:nth-child(6){ --delay: 0.35s; }
 .skill__name{ display: block; font-size: 0.88rem; font-weight: 500; }
 .skill__note{ display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 3px; }
 
@@ -431,20 +419,9 @@ html[data-lang="da"] .en{ display: none !important; }
   gap: 36px;
 }
 .timeline__item{
-  --delay: 0s;
   position: relative;
   padding-left: 28px;
 }
-.js .timeline__item{
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.5s ease var(--delay), transform 0.5s ease var(--delay);
-}
-.js .timeline__item.is-visible{ opacity: 1; transform: translateX(0); }
-.timeline__item:nth-child(1){ --delay: 0s; }
-.timeline__item:nth-child(2){ --delay: 0.09s; }
-.timeline__item:nth-child(3){ --delay: 0.18s; }
-.timeline__item:nth-child(4){ --delay: 0.27s; }
 .timeline__marker{
   position: absolute;
   left: -4.5px;
@@ -548,22 +525,11 @@ html[data-lang="da"] .en{ display: none !important; }
 /* ---------- Projects ---------- */
 .projects{ display: flex; flex-direction: column; }
 .project{
-  --delay: 0s;
   padding: 26px 0;
   border-top: 1px solid var(--line);
   position: relative;
 }
-.js .project{
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease var(--delay), transform 0.5s ease var(--delay);
-}
 .projects .project:last-child{ padding-bottom: 0; }
-.js .project.is-visible{ opacity: 1; transform: translateY(0); }
-.project:nth-child(1){ --delay: 0s; }
-.project:nth-child(2){ --delay: 0.09s; }
-.project:nth-child(3){ --delay: 0.18s; }
-.project:nth-child(4){ --delay: 0.27s; }
 .project::before{
   content: "";
   position: absolute;
@@ -840,24 +806,11 @@ html[data-lang="da"] .en{ display: none !important; }
   gap: 24px;
 }
 .skill-card{
-  --delay: 0s;
   border-top: 1px solid var(--line);
   padding-top: 16px;
   transition: border-color 0.25s ease;
 }
 .skill-card:hover{ border-color: var(--accent); }
-.js .skill-card{
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease var(--delay), transform 0.5s ease var(--delay);
-}
-.js .skill-card.is-visible{ opacity: 1; transform: translateY(0); }
-.skill-card:nth-child(2){ --delay: 0.07s; }
-.skill-card:nth-child(3){ --delay: 0.14s; }
-.skill-card:nth-child(4){ --delay: 0.21s; }
-.skill-card:nth-child(5){ --delay: 0.28s; }
-.skill-card:nth-child(6){ --delay: 0.35s; }
-.skill-card:nth-child(7){ --delay: 0.42s; }
 .skill-card__name{ margin: 0 0 8px; font-size: 0.98rem; font-weight: 600; }
 .skill-card__summary{ margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
 .skill-card__evidence{ margin-top: 14px; }
@@ -956,6 +909,8 @@ html[data-lang="da"] .en{ display: none !important; }
   .site-nav__link:hover::before,
   .site-nav__link.is-active::before{ height: 2px; opacity: 1; }
   .cv{ padding: 48px 28px 56px; }
+  /* Scrolls away with the bar instead of covering the text. */
+  .utility{ position: absolute; }
   /* Collapsing is a desktop affordance; the bar is already compact. */
   .nav-toggle{ display: none; }
   .nav-collapsed .layout{ grid-template-columns: 1fr; }
@@ -997,6 +952,9 @@ html[data-lang="da"] .en{ display: none !important; }
   /* No animation on paper: a print snapshot must never catch an
      element mid-fade. */
   *{ transition: none !important; animation: none !important; }
+  /* Bullets, legends and bars are drawn as backgrounds. */
+  *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  canvas{ height: auto !important; }
 
   body{ background: #fff; font-size: 10.5pt; line-height: 1.45; }
   .cv, .lab{ max-width: none; padding: 0; }
@@ -1009,22 +967,6 @@ html[data-lang="da"] .en{ display: none !important; }
   .layout{ display: block; }
   .model{ grid-template-columns: 1fr; }
 
-  /* Scroll-reveal items must never print blank, whether or not the
-     reader scrolled them into view first. */
-  .js .timeline__item,
-  .js .project,
-  .js .skill-card,
-  .js .skill__row{
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Keep the teal skill fills rather than letting the browser drop
-     backgrounds to save ink. */
-  .timeline__marker{
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
 
   .cv-header{ padding-bottom: 20px; margin-bottom: 24px; }
   .cv-body{ grid-template-columns: 190px 1fr; }

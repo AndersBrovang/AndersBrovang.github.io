@@ -38,11 +38,12 @@ function initTheme() {
     toggle.setAttribute("aria-pressed", String(theme === "dark"));
     toggle.setAttribute(
       "aria-label",
-      theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      theme === "dark" ? say("Switch to light mode", "Skift til lyst tema") : say("Switch to dark mode", "Skift til mørkt tema")
     );
   };
 
   syncLabel(root.getAttribute("data-theme"));
+  document.addEventListener("langchange", () => syncLabel(root.getAttribute("data-theme")));
 
   toggle.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -71,11 +72,12 @@ function initNavToggle() {
     toggle.setAttribute("aria-expanded", String(!collapsed));
     toggle.setAttribute(
       "aria-label",
-      collapsed ? "Expand navigation" : "Collapse navigation"
+      collapsed ? say("Expand navigation", "Fold menuen ud") : say("Collapse navigation", "Fold menuen sammen")
     );
   };
 
   sync();
+  document.addEventListener("langchange", sync);
 
   toggle.addEventListener("click", () => {
     const collapsed = root.classList.toggle("nav-collapsed");
@@ -97,23 +99,29 @@ function initPrint() {
 }
 
 // ---------------------------------------------------------------
-// Scroll-triggered reveals (timeline, projects, skill rows)
+// Language toggle. The language itself is set in <head>. Pages that
+// draw their own text listen for "langchange".
 // ---------------------------------------------------------------
 
-function initReveals() {
-  const items = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
-  items.forEach((item) => observer.observe(item));
+function initLanguage() {
+  const toggle = document.getElementById("lang-toggle"), title = document.querySelector("title"), english = title.textContent;
+  const sync = () => {
+    title.textContent = isDanish() && title.dataset.da ? title.dataset.da : english;
+    const print = document.getElementById("print-cv");
+    if (print) print.setAttribute("aria-label", say("Print or save this page as PDF", "Print eller gem siden som PDF"));
+  };
+  sync();
+  if (!toggle) return;
+  toggle.addEventListener("click", () => {
+    const next = isDanish() ? "en" : "da", root = document.documentElement;
+    root.dataset.lang = next;
+    root.lang = next;
+    try {
+      localStorage.setItem("lang", next);
+    } catch (e) {}
+    sync();
+    document.dispatchEvent(new Event("langchange"));
+  });
 }
 
 // ---------------------------------------------------------------
@@ -128,12 +136,10 @@ function initFooterDate() {
 
 // ---------------------------------------------------------------
 
-// Runs after the page's own scripts have rendered, so that everything
-// they added is there to be observed.
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initNavToggle();
   initPrint();
-  initReveals();
+  initLanguage();
   initFooterDate();
 });
