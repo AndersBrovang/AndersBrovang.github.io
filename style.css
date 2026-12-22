@@ -260,8 +260,8 @@ html[data-lang="da"] .en{ display: none !important; }
   max-width: 62ch;
 }
 
-/* ---------- Wide pages: finance, OSINT, fraud lab ---------- */
-/* Finance is green, open sources are violet, and in the fraud lab they
+/* ---------- Wide pages: finance, OSINT, follow the money ---------- */
+/* Finance is green, open sources are violet, and on the money page they
    meet. Red is reserved for "flagged for review", which always has a
    diamond shape too, so nothing depends on telling red from green. */
 :root{
@@ -577,9 +577,10 @@ html[data-lang="da"] .en{ display: none !important; }
 .project__detail{
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
+  visibility: hidden; /* so screen readers skip it while it is closed */
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
 }
-.project__detail.is-open{ grid-template-rows: 1fr; }
+.project__detail.is-open{ grid-template-rows: 1fr; visibility: visible; }
 .project__detail-inner{ overflow: hidden; min-height: 0; }
 
 .project__stack{
@@ -800,31 +801,19 @@ html[data-lang="da"] .en{ display: none !important; }
 }
 
 /* ---------- Skills page ---------- */
-.skill-group__items{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-}
 .skill-card{
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 28px;
   border-top: 1px solid var(--line);
-  padding-top: 16px;
-  transition: border-color 0.25s ease;
+  padding: 14px 0;
 }
-.skill-card:hover{ border-color: var(--accent); }
-.skill-card__name{ margin: 0 0 8px; font-size: 0.98rem; font-weight: 600; }
+.skill-card__name{ margin: 0; font-size: 0.98rem; font-weight: 600; }
 .skill-card__summary{ margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
-.skill-card__evidence{ margin-top: 14px; }
-.skill-card__evidence-label{
-  display: block;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
+@media (max-width: 620px){ .skill-card{ grid-template-columns: 1fr; } }
 .skill-card__links{
   list-style: none;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -930,6 +919,10 @@ html[data-lang="da"] .en{ display: none !important; }
 }
 
 @media (max-width: 560px){
+  /* All five pages on one line. */
+  .site-nav__list{ gap: 0 5px; }
+  .site-nav__link{ padding: 6px 4px; font-size: 0.84rem; white-space: nowrap; }
+  .site-nav__link::before{ left: 4px; right: 4px; }
   .cv{ padding: 64px 20px 48px; }
   .utility{ top: 14px; right: 14px; }
   .project::before{ left: -20px; }
@@ -979,8 +972,10 @@ html[data-lang="da"] .en{ display: none !important; }
      edge of the page. */
   .project__head{ justify-content: flex-start; gap: 12px; }
 
+  .project__detail:not(.is-open){ display: none; }
+
   /* Don't split an entry across two pages. */
-  .timeline__item, .project, .skill__row, .cv-block__title{
+  .timeline__item, .project, .skill-card, .skill__row, .cv-block__title{
     break-inside: avoid;
     page-break-inside: avoid;
   }

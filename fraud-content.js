@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------
-// EDIT THIS to change the texts and assumptions of the fraud lab.
+// EDIT THIS to change the texts and assumptions of "Follow the money".
 // Everything is invented. Each text is [English, Danish].
 // ---------------------------------------------------------------
 
@@ -7,29 +7,29 @@ const RULE_TEXT = {
   structuring: {
     name: ["Just under the limit", "Lige under grænsen"],
     how: [
-      "Three or more payments of 8,000 to 10,000 kr. within a week. The limit is invented, but real reporting limits are dodged the same way. Known as structuring.",
-      "Tre eller flere betalinger på 8.000 til 10.000 kr. inden for en uge. Grænsen er opdigtet, men rigtige grænser omgås på samme måde. Kaldes structuring.",
+      "Three or more payments of 8,000 to 10,000 kr. in a week, just under an invented limit. Known as structuring.",
+      "Tre eller flere betalinger på 8.000 til 10.000 kr. på en uge, lige under en opdigtet grænse. Kaldes structuring.",
     ],
   },
   fanin: {
     name: ["Crowd of senders", "Mange afsendere"],
     how: [
-      "At least five senders in three days, most of everyone who paid the account that month, and the money moves on. Typical of a mule: someone who lends out their account.",
-      "Mindst fem afsendere på tre dage, størstedelen af alle der betalte til kontoen den måned, og pengene ryger videre. Typisk for et muldyr: en person, der låner sin konto ud.",
+      "At least five senders in three days, and then the money moves on. Typical of a mule, someone who lends out their account.",
+      "Mindst fem afsendere på tre dage, og så ryger pengene videre. Typisk for et muldyr, en person der låner sin konto ud.",
     ],
   },
   passthrough: {
     name: ["In and straight out", "Ind og lige ud igen"],
     how: [
-      "A payment above 20,000 kr. arrives, and 85 to 100% of it is gone within a day. The account is only a stop on the way.",
-      "En betaling på over 20.000 kr. kommer ind, og 85 til 100 % er væk inden for et døgn. Kontoen er kun et stop på vejen.",
+      "More than 20,000 kr. arrives, and at least 85% of it is gone within a day.",
+      "Mere end 20.000 kr. kommer ind, og mindst 85 % er væk igen inden for et døgn.",
     ],
   },
   circular: {
     name: ["Money came home", "Pengene kom hjem"],
     how: [
-      "A payment is followed onwards for as long as most of it keeps moving. If it returns to the first account through at least two others, the whole route is flagged.",
-      "En betaling følges videre, så længe det meste af beløbet flytter sig. Vender den tilbage til den første konto gennem mindst to andre, bliver hele ruten markeret.",
+      "A payment passes through at least two other accounts and returns to where it started.",
+      "En betaling går gennem mindst to andre konti og vender tilbage, hvor den startede.",
     ],
   },
 };

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-da="Fraud lab | Anders Brovang Agergaard">Fraud lab | Anders Brovang Agergaard</title>
+<title data-da="Følg pengene | Anders Brovang Agergaard">Follow the money | Anders Brovang Agergaard</title>
 <meta name="description" content="A live simulation of money laundering patterns on synthetic data, and what open sources add to a suspicion.">
 <link rel="canonical" href="https://andersbrovang.github.io/fraud.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fraud lab | Anders Brovang Agergaard">
+<meta property="og:title" content="Follow the money | Anders Brovang Agergaard">
 <meta property="og:description" content="A live simulation of money laundering patterns on synthetic data, and what open sources add to a suspicion.">
 <meta property="og:url" content="https://andersbrovang.github.io/fraud.html">
 <meta property="og:image" content="https://andersbrovang.github.io/og-image.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fraud lab | Anders Brovang Agergaard">
+<meta name="twitter:title" content="Follow the money | Anders Brovang Agergaard">
 <meta name="twitter:description" content="A live simulation of money laundering patterns on synthetic data, and what open sources add to a suspicion.">
 <meta name="twitter:image" content="https://andersbrovang.github.io/og-image.png">
 
@@ -44,8 +44,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
-<link rel="stylesheet" href="fraud.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="fraud.css?v=29">
 </head>
 <body>
 
@@ -82,7 +82,7 @@
       <li><a class="site-nav__link" href="index.html">CV</a></li>
       <li><a class="site-nav__link" href="finance.html"><span class="en" lang="en">Finance</span><span class="da" lang="da">Finans</span></a></li>
       <li><a class="site-nav__link" href="osint.html">OSINT</a></li>
-      <li><a class="site-nav__link is-active" href="fraud.html" aria-current="page">Fraud lab</a></li>
+      <li><a class="site-nav__link is-active" href="fraud.html" aria-current="page"><span class="en" lang="en">Follow the money</span><span class="da" lang="da">Følg pengene</span></a></li>
       <li><a class="site-nav__link" href="skills.html"><span class="en" lang="en">Skills</span><span class="da" lang="da">Kompetencer</span></a></li>
     </ul>
   </nav>
@@ -91,10 +91,10 @@
 
     <header class="lab__head">
       <h1 class="lab__title"><span class="en" lang="en">Follow the money, then check the story</span><span class="da" lang="da">Følg pengene, og tjek så historien</span></h1>
-      <p class="lab__lede en" lang="en">Money laundering makes criminal money look ordinary. Here is a month of payments between 81 invented accounts, and some of them are laundering. Four simple rules look for the pattern. Open sources, meaning public records, news and photos, then make the suspicion stronger or weaker.</p>
-        <p class="lab__lede da" lang="da">Hvidvask får kriminelle penge til at se almindelige ud. Her er en måneds betalinger mellem 81 opdigtede konti, og nogle af dem hvidvasker. Fire enkle regler leder efter mønsteret. Åbne kilder, altså offentlige registre, nyheder og billeder, gør derefter mistanken stærkere eller svagere.</p>
-      <p class="lab__note en" lang="en">All data is synthetic. That is what makes it possible to know the right answer and grade the rules.</p>
-        <p class="lab__note da" lang="da">Alle data er syntetiske. Det er dét, der gør det muligt at kende facit og bedømme reglerne.</p>
+      <p class="lab__lede en" lang="en">A month of payments between 81 invented accounts. Some of them launder money. Four simple rules look for the pattern, and public records and news make each suspicion stronger or weaker.</p>
+        <p class="lab__lede da" lang="da">En måneds betalinger mellem 81 opdigtede konti. Nogle af dem hvidvasker. Fire enkle regler leder efter mønsteret, og offentlige registre og nyheder gør hver mistanke stærkere eller svagere.</p>
+      <p class="lab__note en" lang="en">All data is invented, so the right answer is known.</p>
+        <p class="lab__note da" lang="da">Alle data er opdigtede, så facit er kendt.</p>
     </header>
 
     <section class="stage" aria-labelledby="queue-title">
@@ -119,11 +119,11 @@
         </div>
       </div>
 
-      <aside class="queue">
+      <div class="queue">
         <h2 class="queue__title" id="queue-title"></h2>
         <p class="queue__hint" id="queue-hint"></p>
         <ol class="queue__list" id="queue"></ol>
-      </aside>
+      </div>
     </section>
 
     <section class="verdict" id="verdict" aria-live="polite" hidden></section>
@@ -143,8 +143,8 @@
     <section class="part rare" aria-labelledby="rare-title">
       <div>
         <h2 class="part__title" id="rare-title"><span class="en" lang="en">Why most alerts are still wrong</span><span class="da" lang="da">Hvorfor de fleste alarmer alligevel er forkerte</span></h2>
-        <p class="en" lang="en">In this month about one account in six is laundering, so a flag is often right. Real launderers are far rarer. Make them rarer here and watch what happens to 100 alerts, with exactly the same rules.</p>
-        <p class="da" lang="da">I denne måned hvidvasker cirka hver sjette konto, så en alarm er ofte rigtig. Rigtige hvidvaskere er langt sjældnere. Gør dem sjældnere her, og se hvad der sker med 100 alarmer, med præcis de samme regler.</p>
+        <p class="en" lang="en">Here about one account in six is laundering. In reality it is far rarer. Drag, and see what that does to 100 alerts.</p>
+        <p class="da" lang="da">Her hvidvasker cirka hver sjette konto. I virkeligheden er det langt sjældnere. Træk, og se hvad det gør ved 100 alarmer.</p>
         <label class="grade__dial">
           <span><span class="en" lang="en">One launderer for every</span><span class="da" lang="da">Én hvidvasker for hver</span> <output class="mono" id="rare-out"></output> <span class="en" lang="en">accounts</span><span class="da" lang="da">konti</span></span>
           <input type="range" id="rare" min="0" max="7" step="1" value="4">
@@ -157,12 +157,11 @@
     <section class="part" aria-labelledby="rules-title">
       <h2 class="part__title" id="rules-title"><span class="en" lang="en">The four rules, and where they fail</span><span class="da" lang="da">De fire regler, og hvor de fejler</span></h2>
       <div class="rules" id="rules"></div>
-      <div class="limits">
-        <p class="en" lang="en">I wrote both the patterns and the rules, so these results are better than real life would allow. Money that came home is always caught mostly because the rule searches exactly the range the pattern was planted in. A real launderer reads the rules too, and changes behaviour. The weights in the case files are my own assumptions, not measured values.</p>
-        <p class="da" lang="da">Jeg har skrevet både mønstrene og reglerne, så resultaterne er bedre, end virkeligheden ville tillade. Penge, der kom hjem, bliver altid fanget, mest fordi reglen søger i præcis det interval, mønsteret er plantet i. En rigtig hvidvasker kender også reglerne og ændrer adfærd. Vægtene i sagerne er mine egne antagelser, ikke målte værdier.</p>
-        <p class="en" lang="en">The rules never see the answer. They are given payments and nothing else, and a test checks that.</p>
-        <p class="da" lang="da">Reglerne ser aldrig facit. De får betalingerne og intet andet, og det kontrollerer en test.</p>
-      </div>
+      <ul class="limits">
+          <li><span class="en" lang="en">I wrote both the patterns and the rules, so the results are better than in real life. That is why one rule catches 100%.</span><span class="da" lang="da">Jeg har skrevet både mønstrene og reglerne, så resultaterne er bedre end i virkeligheden. Derfor fanger én regel 100 %.</span></li>
+          <li><span class="en" lang="en">The weights in the case files are my own assumptions.</span><span class="da" lang="da">Vægtene i sagerne er mine egne antagelser.</span></li>
+          <li><span class="en" lang="en">The rules only see the payments, never the answer. A test checks that.</span><span class="da" lang="da">Reglerne ser kun betalingerne, aldrig facit. Det kontrollerer en test.</span></li>
+      </ul>
     </section>
 
     <footer class="cv-footer">
@@ -173,10 +172,10 @@
 
 </div>
 
-<script src="site.js?v=28"></script>
-<script src="fraud-engine.js?v=28"></script>
-<script src="fraud-rates.js?v=28"></script>
-<script src="fraud-content.js?v=28"></script>
-<script src="fraud.js?v=28"></script>
+<script src="site.js?v=29"></script>
+<script src="fraud-engine.js?v=29"></script>
+<script src="fraud-rates.js?v=29"></script>
+<script src="fraud-content.js?v=29"></script>
+<script src="fraud.js?v=29"></script>
 </body>
 </html>

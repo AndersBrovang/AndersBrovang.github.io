@@ -21,7 +21,7 @@
 .trace__lines .is-new{ stroke-dasharray: 1; animation: trace 0.6s ease-out; }
 .trace__lines circle{ fill: var(--osint); }
 @keyframes trace{ from{ stroke-dashoffset: 1; } to{ stroke-dashoffset: 0; } }
-.trace__origin{ padding: 20px 22px; border: 2px dashed var(--line); border-radius: var(--radius); color: transparent; font-size: 0.92rem; transition: color 0.4s 0.35s, background 0.4s 0.35s; }
+.trace__origin{ padding: 20px 22px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--ink-soft); font-size: 0.92rem; transition: color 0.4s 0.35s, background 0.4s 0.35s; }
 .trace__origin strong{ display: block; font-family: var(--font-display); font-size: 1.3rem; }
 .trace__origin.is-known{ background: var(--osint); border: 2px solid var(--osint); color: var(--paper); }
 .trace__note{ margin: 16px 0 0; font-size: 0.93rem; color: var(--ink-soft); }
@@ -100,6 +100,13 @@
   .flow{ grid-template-columns: repeat(3, 1fr); row-gap: 26px; }
 }
 @media (max-width: 720px){
+  .trace__head{ flex-wrap: wrap; gap: 10px 20px; }
+  /* All 36 cells fit on a phone. The words are read out below the grid,
+     and stay available to screen readers. */
+  .admiralty__grid{ min-width: 0; }
+  .admiralty__grid thead td{ width: 1.6em; }
+  .admiralty__grid thead th{ text-align: center; }
+  .admiralty__grid th small{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .trace__field{ grid-template-columns: 1fr; padding-right: 26px; row-gap: 46px; }
   .trace__list li{ padding-right: 14px; }
   .trace__origin{ margin-right: 12px; }

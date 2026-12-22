@@ -44,8 +44,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
-<link rel="stylesheet" href="osint.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="osint.css?v=29">
 </head>
 <body class="lab-osint">
 
@@ -82,7 +82,7 @@
       <li><a class="site-nav__link" href="index.html">CV</a></li>
       <li><a class="site-nav__link" href="finance.html"><span class="en" lang="en">Finance</span><span class="da" lang="da">Finans</span></a></li>
       <li><a class="site-nav__link is-active" href="osint.html" aria-current="page">OSINT</a></li>
-      <li><a class="site-nav__link" href="fraud.html">Fraud lab</a></li>
+      <li><a class="site-nav__link" href="fraud.html"><span class="en" lang="en">Follow the money</span><span class="da" lang="da">Følg pengene</span></a></li>
       <li><a class="site-nav__link" href="skills.html"><span class="en" lang="en">Skills</span><span class="da" lang="da">Kompetencer</span></a></li>
     </ul>
   </nav>
@@ -91,8 +91,8 @@
 
     <header class="lab__head">
       <h1 class="lab__title"><span class="en" lang="en">Five articles can be one source</span><span class="da" lang="da">Fem artikler kan være én kilde</span></h1>
-      <p class="lab__lede en" lang="en">Open-source intelligence, OSINT for short, means answering a question from public sources. Finding information is the easy part. The work is knowing where it came from and how far to trust it.</p>
-      <p class="lab__lede da" lang="da">Open-source intelligence, forkortet OSINT, betyder at besvare et spørgsmål ud fra åbne kilder. At finde information er den lette del. Arbejdet er at vide, hvor den kom fra, og hvor meget man kan stole på den.</p>
+      <p class="lab__lede en" lang="en">OSINT, open-source intelligence, means answering a question from public sources. Finding information is easy. The work is knowing where it came from.</p>
+      <p class="lab__lede da" lang="da">OSINT, open-source intelligence, betyder at besvare et spørgsmål ud fra åbne kilder. Information er let at finde. Arbejdet er at vide, hvor den kommer fra.</p>
     </header>
 
     <section class="trace" aria-labelledby="trace-count">
@@ -103,24 +103,24 @@
       <div class="trace__field" id="trace-field">
         <ol class="trace__list" id="trace-list"></ol>
         <svg class="trace__lines" id="trace-lines" aria-hidden="true"></svg>
-        <div class="trace__origin" id="trace-origin"><strong>Example Agency</strong><span class="en" lang="en">One reporter, one phone call</span><span class="da" lang="da">Én journalist, ét telefonopkald</span></div>
+        <div class="trace__origin" id="trace-origin" aria-live="polite"></div>
       </div>
-      <p class="trace__note en" lang="en">The story and the papers are invented. <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> does not detect this yet: it would list all five, and its README says so.</p>
-      <p class="trace__note da" lang="da">Historien og aviserne er opdigtede. <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> opdager ikke det her endnu: den ville vise alle fem, og det står i dens README.</p>
+      <p class="trace__note en" lang="en">The story and the papers are invented. My own tool, <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a>, does not detect this yet.</p>
+      <p class="trace__note da" lang="da">Historien og aviserne er opdigtede. Mit eget værktøj, <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a>, opdager ikke det her endnu.</p>
     </section>
 
     <section class="part" aria-labelledby="match-title">
       <h2 class="part__title" id="match-title"><span class="en" lang="en">The words decide what you see</span><span class="da" lang="da">Ordene afgør, hvad du ser</span></h2>
-      <p class="part__lede en" lang="en">The question: which changes in sanctions could affect companies? Type a keyword and see which invented headlines it finds. An asterisk stands for any extra letters, which Danish needs because it joins and bends words.</p>
-      <p class="part__lede da" lang="da">Spørgsmålet: hvilke ændringer i sanktioner kan påvirke virksomheder? Skriv et søgeord, og se hvilke opdigtede overskrifter det finder. En stjerne står for vilkårlige ekstra bogstaver, og det har dansk brug for, fordi ord sættes sammen og bøjes.</p>
+      <p class="part__lede en" lang="en">Which changes in sanctions could affect companies? Try a keyword on these invented headlines. An asterisk stands for any extra letters.</p>
+      <p class="part__lede da" lang="da">Hvilke ændringer i sanktioner kan påvirke virksomheder? Prøv et søgeord på de opdigtede overskrifter. En stjerne står for vilkårlige ekstra bogstaver.</p>
       <div class="match">
         <div>
           <label class="match__label" for="keyword"><span class="en" lang="en">Keywords, separated by commas</span><span class="da" lang="da">Søgeord, adskilt af komma</span></label>
           <input class="match__input mono" id="keyword" type="text" value="sanktion*" autocomplete="off" autocapitalize="off" spellcheck="false">
           <div class="match__try" id="match-try"></div>
           <dl class="match__score" id="match-score" aria-live="polite"></dl>
-          <p class="match__note en" lang="en">This is the matching from newsmon, rewritten in JavaScript and tested against the Python original.</p>
-      <p class="match__note da" lang="da">Det er søgningen fra newsmon, omskrevet til JavaScript og testet mod den oprindelige Python.</p>
+          <p class="match__note en" lang="en">The same matching as in newsmon, tested against the Python original.</p>
+      <p class="match__note da" lang="da">Samme søgning som i newsmon, testet mod den oprindelige Python.</p>
         </div>
         <ul class="match__list" id="match-list"></ul>
       </div>
@@ -128,8 +128,8 @@
 
     <section class="part" aria-labelledby="photo-title">
       <h2 class="part__title" id="photo-title"><span class="en" lang="en">What a photo says about itself</span><span class="da" lang="da">Hvad et foto siger om sig selv</span></h2>
-      <p class="part__lede en" lang="en">Cameras hide notes inside the picture file: when it was taken, with what, and sometimes where. This is called EXIF metadata. A company posts the picture below as “our new warehouse, June 2026”.</p>
-      <p class="part__lede da" lang="da">Kameraer gemmer noter inde i billedfilen: hvornår det er taget, med hvad, og nogle gange hvor. Det kaldes EXIF-metadata. En virksomhed lægger billedet herunder op som “vores nye lager, juni 2026”.</p>
+      <p class="part__lede en" lang="en">Cameras store hidden notes in the file, called EXIF metadata. A company posts this picture as “our new warehouse, June 2026”.</p>
+      <p class="part__lede da" lang="da">Kameraer gemmer skjulte noter i filen, kaldet EXIF-metadata. En virksomhed lægger billedet op som “vores nye lager, juni 2026”.</p>
       <div class="photo">
         <div class="photo__side">
           <div class="photo__drop" id="photo-drop"><img id="photo-img" src="warehouse.jpg" width="1200" height="780" alt=""></div>
@@ -148,8 +148,8 @@
 
     <section class="part" aria-labelledby="grid-title">
       <h2 class="part__title" id="grid-title"><span class="en" lang="en">Rate the source and the claim separately</span><span class="da" lang="da">Bedøm kilden og påstanden hver for sig</span></h2>
-      <p class="part__lede en" lang="en">The Admiralty system gives the source a letter and the claim a number. They answer different questions: a reliable source can be wrong, and an unreliable one can be right. Choose a cell.</p>
-      <p class="part__lede da" lang="da">Admiralty-systemet giver kilden et bogstav og påstanden et tal. De svarer på hver sit spørgsmål: en pålidelig kilde kan tage fejl, og en upålidelig kan have ret. Vælg et felt.</p>
+      <p class="part__lede en" lang="en">The Admiralty system gives the source a letter and the claim a number, because a reliable source can still be wrong. Choose a cell.</p>
+      <p class="part__lede da" lang="da">Admiralty-systemet giver kilden et bogstav og påstanden et tal, for en pålidelig kilde kan stadig tage fejl. Vælg et felt.</p>
       <div class="admiralty">
         <div class="admiralty__scroll"><table class="admiralty__grid" id="admiralty"></table></div>
         <div class="admiralty__note" id="admiralty-note" aria-live="polite"></div>
@@ -158,29 +158,28 @@
 
     <section class="part" aria-labelledby="tool-title">
       <h2 class="part__title" id="tool-title"><span class="en" lang="en">The tool I built for it</span><span class="da" lang="da">Værktøjet, jeg byggede til det</span></h2>
-      <p class="part__lede en" lang="en"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> is a command line tool in Python. It follows written questions across public news feeds and writes a digest where every item can be traced. A keyword added today also searches last week, because articles are matched when the digest is written.</p>
-      <p class="part__lede da" lang="da"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> er et kommandolinjeværktøj i Python. Det følger nedskrevne spørgsmål på tværs af offentlige nyhedsfeeds og skriver et overblik, hvor alt kan spores. Et søgeord, der tilføjes i dag, søger også i sidste uge, fordi artiklerne først sorteres, når overblikket skrives.</p>
-      <ol class="flow"><li><strong><span class="en" lang="en">Question</span><span class="da" lang="da">Spørgsmål</span></strong><span class="en" lang="en">Write down what you want to know. Every source must serve a question.</span><span class="da" lang="da">Skriv ned, hvad du vil vide. Hver kilde skal tjene et spørgsmål.</span></li><li><strong><span class="en" lang="en">Fetch</span><span class="da" lang="da">Hent</span></strong><span class="en" lang="en">Download feeds, identify yourself and respect robots.txt, the file where a site says what robots may read.</span><span class="da" lang="da">Hent feeds, sig hvem du er, og respektér robots.txt, filen hvor et websted siger, hvad robotter må læse.</span></li><li><strong><span class="en" lang="en">Parse</span><span class="da" lang="da">Udtræk</span></strong><span class="en" lang="en">Pull out title, link, date and a short snippet.</span><span class="da" lang="da">Træk titel, link, dato og et kort uddrag ud.</span></li><li><strong><span class="en" lang="en">Store</span><span class="da" lang="da">Gem</span></strong><span class="en" lang="en">Save each article once in an SQLite database.</span><span class="da" lang="da">Gem hver artikel én gang i en SQLite-database.</span></li><li><strong><span class="en" lang="en">Match</span><span class="da" lang="da">Match</span></strong><span class="en" lang="en">Look for the keywords of each topic.</span><span class="da" lang="da">Led efter hvert emnes søgeord.</span></li><li><strong><span class="en" lang="en">Digest</span><span class="da" lang="da">Overblik</span></strong><span class="en" lang="en">Write what was found, where, and which sources were silent.</span><span class="da" lang="da">Skriv, hvad der blev fundet, hvor, og hvilke kilder der var tavse.</span></li></ol>
+      <p class="part__lede en" lang="en"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> is a command line tool in Python. It follows written questions across public news feeds and writes a digest where every item can be traced.</p>
+      <p class="part__lede da" lang="da"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> er et kommandolinjeværktøj i Python. Det følger nedskrevne spørgsmål på tværs af offentlige nyhedsfeeds og skriver et overblik, hvor alt kan spores.</p>
+      <ol class="flow"><li><strong><span class="en" lang="en">Question</span><span class="da" lang="da">Spørgsmål</span></strong><span class="en" lang="en">Write down what you want to know.</span><span class="da" lang="da">Skriv ned, hvad du vil vide.</span></li><li><strong><span class="en" lang="en">Fetch</span><span class="da" lang="da">Hent</span></strong><span class="en" lang="en">Download feeds and respect robots.txt.</span><span class="da" lang="da">Hent feeds, og respektér robots.txt.</span></li><li><strong><span class="en" lang="en">Parse</span><span class="da" lang="da">Udtræk</span></strong><span class="en" lang="en">Pull out title, link, date and snippet.</span><span class="da" lang="da">Træk titel, link, dato og uddrag ud.</span></li><li><strong><span class="en" lang="en">Store</span><span class="da" lang="da">Gem</span></strong><span class="en" lang="en">Save each article once, in SQLite.</span><span class="da" lang="da">Gem hver artikel én gang, i SQLite.</span></li><li><strong><span class="en" lang="en">Match</span><span class="da" lang="da">Match</span></strong><span class="en" lang="en">Look for each topic's keywords.</span><span class="da" lang="da">Led efter hvert emnes søgeord.</span></li><li><strong><span class="en" lang="en">Digest</span><span class="da" lang="da">Overblik</span></strong><span class="en" lang="en">Write what was found, and which sources were silent.</span><span class="da" lang="da">Skriv, hvad der blev fundet, og hvilke kilder der var tavse.</span></li></ol>
       <div class="sources">
         <div>
           <h3><span class="en" lang="en">The sources, and why</span><span class="da" lang="da">Kilderne, og hvorfor</span></h3>
-          <table class="sources__table"><tbody><tr><th scope="row">DR</th><td class="mono">B</td><td><span class="en" lang="en">Danish public service news. Headlines only, so a story is missed if the headline does not name the topic.</span><span class="da" lang="da">Danske public service-nyheder. Kun overskrifter, så en historie overses, hvis overskriften ikke nævner emnet.</span></td></tr><tr><th scope="row">BBC World, BBC Business</th><td class="mono">B</td><td><span class="en" lang="en">The view from outside Denmark. Two feeds from one publisher count as one source.</span><span class="da" lang="da">Blikket udefra. To feeds fra samme udgiver tæller som én kilde.</span></td></tr><tr><th scope="row">SAMSIK</th><td class="mono">B</td><td><span class="en" lang="en">The Danish authority for civil protection and cyber security. Knows its field, but has an interest in the threat being taken seriously.</span><span class="da" lang="da">Styrelsen for Samfundssikkerhed. Kender sit område, men har en interesse i, at truslen bliver taget alvorligt.</span></td></tr></tbody></table>
-          <p class="en" lang="en">None of them gets an A, because all of them make mistakes. The ratings are my own, with outside checks where they exist.</p>
-      <p class="da" lang="da">Ingen af dem får A, for de laver alle fejl. Vurderingerne er mine egne, med eksterne tjek hvor de findes.</p>
+          <table class="sources__table"><tbody><tr><th scope="row">DR</th><td class="mono">B</td><td><span class="en" lang="en">Danish public service news. Headlines only.</span><span class="da" lang="da">Danske public service-nyheder. Kun overskrifter.</span></td></tr><tr><th scope="row">BBC World, BBC Business</th><td class="mono">B</td><td><span class="en" lang="en">The view from outside Denmark. Two feeds, one source.</span><span class="da" lang="da">Blikket udefra. To feeds, én kilde.</span></td></tr><tr><th scope="row">SAMSIK</th><td class="mono">B</td><td><span class="en" lang="en">Danish authority for civil protection and cyber security. Has an interest in the threat being taken seriously.</span><span class="da" lang="da">Styrelsen for Samfundssikkerhed. Har en interesse i, at truslen bliver taget alvorligt.</span></td></tr></tbody></table>
+          <p class="en" lang="en">The ratings are my own. Nobody gets an A, because they all make mistakes.</p>
+      <p class="da" lang="da">Vurderingerne er mine egne. Ingen får A, for de laver alle fejl.</p>
         </div>
         <div>
           <h3><span class="en" lang="en">What it does not do</span><span class="da" lang="da">Hvad det ikke gør</span></h3>
           <ul class="plain">
-            <li><span class="en" lang="en">It reports that something was published, not that it is true.</span><span class="da" lang="da">Det viser, at noget er udgivet, ikke at det er sandt.</span></li>
-            <li><span class="en" lang="en">A story described in other words is missed.</span><span class="da" lang="da">En historie beskrevet med andre ord bliver overset.</span></li>
-            <li><span class="en" lang="en">It has no specialist Danish source on cyber security, and none from the other Baltic Sea countries.</span><span class="da" lang="da">Det har ingen dansk fagkilde om cybersikkerhed og ingen fra de andre lande ved Østersøen.</span></li>
-            <li><span class="en" lang="en">It reads public feeds only: no logins, no paywalls, no full articles.</span><span class="da" lang="da">Det læser kun offentlige feeds: ingen logins, ingen betalingsmure, ingen hele artikler.</span></li>
-            <li><span class="en" lang="en">It is not for looking up private people. It follows events and organisations, and old articles are deleted.</span><span class="da" lang="da">Det er ikke til at slå privatpersoner op. Det følger begivenheder og organisationer, og gamle artikler slettes.</span></li>
+            <li><span class="en" lang="en">It shows that something was published, not that it is true.</span><span class="da" lang="da">Det viser, at noget er udgivet, ikke at det er sandt.</span></li>
+            <li><span class="en" lang="en">It misses stories told in other words.</span><span class="da" lang="da">Det overser historier fortalt med andre ord.</span></li>
+            <li><span class="en" lang="en">It reads public feeds only, never full articles.</span><span class="da" lang="da">Det læser kun offentlige feeds, aldrig hele artikler.</span></li>
+            <li><span class="en" lang="en">It is not for looking up private people.</span><span class="da" lang="da">Det er ikke til at slå privatpersoner op.</span></li>
           </ul>
         </div>
       </div>
-      <p class="onward en" lang="en">Evidence like this decides cases in the <a href="fraud.html">fraud lab</a>, where the warehouse photo turns up again.</p>
-      <p class="onward da" lang="da">Beviser som disse afgør sager i <a href="fraud.html">Fraud lab</a>, hvor lagerfotoet dukker op igen.</p>
+      <p class="onward en" lang="en">The warehouse photo turns up again in <a href="fraud.html">Follow the money</a>.</p>
+      <p class="onward da" lang="da">Lagerfotoet dukker op igen i <a href="fraud.html">Følg pengene</a>.</p>
     </section>
 
     <footer class="cv-footer">
@@ -191,10 +190,10 @@
 
 </div>
 
-<script src="site.js?v=28"></script>
-<script src="osint-match.js?v=28"></script>
-<script src="osint-exif.js?v=28"></script>
-<script src="osint-content.js?v=28"></script>
-<script src="osint.js?v=28"></script>
+<script src="site.js?v=29"></script>
+<script src="osint-match.js?v=29"></script>
+<script src="osint-exif.js?v=29"></script>
+<script src="osint-content.js?v=29"></script>
+<script src="osint.js?v=29"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # andersbrovang.github.io
 
-My CV, in Danish and English, with three areas to explore: finance, open-source intelligence, and a fraud lab where the two meet.
+My CV, in Danish and English, with three areas to explore: finance, open-source intelligence, and "Follow the money", a money laundering simulation where the two meet.
 
 https://andersbrovang.github.io/
 
@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step. Made with Claude
 |---|---|
 | CV, projects, skills | `content.js` |
 | Examples on the OSINT page | `osint-content.js` |
-| Texts and assumptions in the fraud lab | `fraud-content.js` |
+| Texts and assumptions in "Follow the money" | `fraud-content.js` |
 | Colours and shared layout | `style.css` |
 | The date in the footer | `LAST_UPDATED` in `site.js` |
 

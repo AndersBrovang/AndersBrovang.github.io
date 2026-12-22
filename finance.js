@@ -145,13 +145,13 @@
     let words;
     if (nothing) {
       words = say(
-        "When growth is as high as the discount rate, the cash flows never shrink in today's money, so their sum has no end. The formula breaks down, and the surface has a hole.",
-        "Når væksten er lige så høj som diskonteringsrenten, bliver pengestrømmene aldrig mindre i dagens penge, så summen har ingen ende. Formlen bryder sammen, og fladen har et hul.");
+        "Growth is as high as the discount rate, so the sum never ends.",
+        "Væksten er lige så høj som diskonteringsrenten, så summen har ingen ende.");
     } else {
       const lower = valueAt(growth, discount - 1), lift = !terminal || lower.possible ? lower.value / now.value - 1 : null;
       words = (terminal ? say(
-        `${percent((now.later / now.value) * 100)} of this comes after year ${years}, from years nobody has looked at. `,
-        `${percent((now.later / now.value) * 100)} af det ligger efter år ${years}, i år som ingen har set nærmere på. `) : "") + (lift === null
+        `${percent((now.later / now.value) * 100)} of this comes after year ${years}. `,
+        `${percent((now.later / now.value) * 100)} af det ligger efter år ${years}. `) : "") + (lift === null
         ? say("One point lower on the discount rate, and there is no answer at all.", "Ét procentpoint lavere diskonteringsrente, og der er slet intet svar.")
         : say(`One point lower on the discount rate adds ${percent(lift * 100)}.`, `Ét procentpoint lavere diskonteringsrente lægger ${percent(lift * 100)} til.`));
       if (now.value > ceiling()) words += say(" It is above the top of the chart.", " Det ligger over toppen af figuren.");

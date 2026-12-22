@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------
-// Fraud lab engine: a synthetic month of payments, and four rules
+// Follow the money, engine: a synthetic month of payments, and four rules
 // that look for laundering patterns in it.
 //
 // Two halves that must not mix:

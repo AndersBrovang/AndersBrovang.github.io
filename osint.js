@@ -28,7 +28,11 @@
       ${traced.has(s.id) ? `<span class="trace__clue">${tr(s.clue)}</span>` : ""}</div>
       ${traced.has(s.id) ? "" : `<button type="button" class="btn" data-trace="${s.id}" aria-label="${say("Trace", "Spor")}: ${s.paper}">${say("Trace", "Spor")}</button>`}</li>`).join("");
     if (held) { const next = $("trace-list").querySelector("button") || $("trace-all"); next.focus(); }
-    $("trace-origin").classList.toggle("is-known", STORY.some((s) => rootOf(s.id) === "agency"));
+    const known = STORY.some((s) => rootOf(s.id) === "agency");
+    $("trace-origin").classList.toggle("is-known", known);
+    $("trace-origin").innerHTML = known
+      ? `<strong>Example Agency</strong>${say("One reporter, one phone call", "Én journalist, ét telefonopkald")}`
+      : `<strong>?</strong>${say("Where did the story start?", "Hvor startede historien?")}`;
     drawLines();
   }
 
@@ -115,8 +119,8 @@
     if (photo.problem) { host.innerHTML = `<p class="photo__none">${tr(photo.problem)}</p>`; return; }
     if (!f) {
       host.innerHTML = `<h3>${say("No metadata found", "Ingen metadata fundet")}</h3><p>${say(
-        "That is normal, and proves nothing. Social media and chat apps remove it when a photo is uploaded. The absence says how the file travelled, not whether the picture is genuine.",
-        "Det er normalt og beviser intet. Sociale medier og beskedtjenester fjerner det, når et foto uploades. Fraværet siger noget om filens rejse, ikke om billedet er ægte.")}</p>`;
+        "That is normal and proves nothing. Social media and chat apps often remove it.",
+        "Det er normalt og beviser intet. Sociale medier og beskedtjenester fjerner det ofte.")}</p>`;
       return;
     }
     const camera = [f.make, f.model].filter(Boolean).join(" "), rows = [];
@@ -133,8 +137,8 @@
     host.innerHTML = `<h3>${ex ? say("The file tells another story", "Filen fortæller en anden historie") : say("What the file says", "Hvad filen siger")}</h3>
       <table class="photo__table"><tbody>${rows.join("")}</tbody></table>
       <p>${ex
-        ? say("The date does not fit the claim. But the position is at sea, so the file is not to be trusted either. Anyone can edit metadata, which makes it a lead to follow, not proof.", "Datoen passer ikke til påstanden. Men positionen ligger til havs, så filen kan man heller ikke stole blindt på. Alle kan redigere metadata, og derfor er det et spor at følge, ikke et bevis.")
-        : say("Anyone can edit metadata. Treat it as a lead to check, not as proof.", "Alle kan redigere metadata. Brug det som et spor at tjekke, ikke som bevis.")}</p>`;
+        ? say("The date does not fit, but the position is at sea, so the file cannot be trusted either. Metadata can be edited. It is a lead, not proof.", "Datoen passer ikke, men positionen ligger til havs, så filen er heller ikke til at stole på. Metadata kan redigeres. Det er et spor, ikke et bevis.")
+        : say("Metadata can be edited. It is a lead, not proof.", "Metadata kan redigeres. Det er et spor, ikke et bevis.")}</p>`;
   }
   async function openPhoto(file) {
     if (address) { URL.revokeObjectURL(address); address = null; }
@@ -181,7 +185,7 @@
   function drawGrid() {
     const letters = Object.keys(RELIABILITY), numbers = Object.keys(CREDIBILITY);
     const held = document.activeElement && document.activeElement.dataset.cell;
-    // Darker means more weight, using the same scale as the fraud lab.
+    // Darker means more weight, using the same scale as "Follow the money".
     const letterWeight = { A: 1, B: 0.8, C: 0.6, D: 0.3, E: 0.1, F: 0 }, numberWeight = { 1: 1, 2: 0.8, 3: 0.6, 4: 0.3, 5: 0.1, 6: 0 };
     $("admiralty").innerHTML = `<caption class="visually-hidden">${say("Source reliability by claim credibility", "Kildens pålidelighed mod påstandens troværdighed")}</caption>
       <thead><tr><td></td>${numbers.map((n) => `<th scope="col"><span class="mono">${n}</span><small>${tr(CREDIBILITY[n])}</small></th>`).join("")}</tr></thead>
@@ -193,7 +197,7 @@
     $("admiralty-note").innerHTML = `<h3><span class="mono">${cell}</span></h3>
       <p>${say("Source", "Kilde")}: ${tr(RELIABILITY[cell[0]]).toLowerCase()}.<br>${say("Claim", "Påstand")}: ${tr(CREDIBILITY[cell[1]]).toLowerCase()}.</p>
       <p>${tr(note.text)}</p>
-      <p class="admiralty__scale">${say("A darker cell carries more weight in the fraud lab. That scale is my own choice, not part of the system.", "Et mørkere felt vejer tungere i Fraud lab. Den skala er mit eget valg og ikke en del af systemet.")}</p>`;
+      <p class="admiralty__scale">${say("Darker cells carry more weight. That scale is my own, not part of the system.", "Mørkere felter vejer tungere. Den skala er min egen og ikke en del af systemet.")}</p>`;
     if (held) $("admiralty").querySelector(`[data-cell="${held}"]`).focus();
   }
   $("admiralty").addEventListener("click", (e) => { if (e.target.dataset.cell) { cell = e.target.dataset.cell; drawGrid(); } });

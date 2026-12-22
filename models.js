@@ -114,30 +114,42 @@ function percentile(sorted, p) {
   return sorted[index];
 }
 
-function simChartMarkup(paths, values, years) {
-  const width = 640;
+// The nearest 1, 2 or 5 times a power of ten, for readable axis steps.
+function roundStep(raw) {
+  const power = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 5, 10].find((n) => n * power >= raw * 0.999) * power;
+}
+
+function simChartMarkup(paths, values, years, width) {
   const height = 190;
   const baseline = height - 18;
-  const top = 8;
-
-  // Scale to the 95th percentile of all plotted points so a couple of
-  // runaway paths cannot flatten everything else into the floor.
-  const allPoints = paths.flat().sort((a, b) => a - b);
-  const ceiling = percentile(allPoints, 95) || 1;
-  const stepX = years > 1 ? width / (years - 1) : width;
-  const toY = (value) =>
-    baseline - Math.min(value / ceiling, 1.08) * (baseline - top);
-
-  const pointsFor = (path) =>
-    path.map((v, i) => `${(i * stepX).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+  const top = 10;
 
   // Statistics use every run; only a sample gets drawn, to keep the
   // fan readable and the re-render cheap.
-  const drawLimit = 100;
-  const stride = Math.max(1, Math.ceil(paths.length / drawLimit));
-  let fan = "";
-  for (let i = 0; i < paths.length; i += stride) {
-    fan += `<polyline class="sim__path" points="${pointsFor(paths[i])}"/>`;
+  const stride = Math.max(1, Math.ceil(paths.length / 100));
+  const drawn = paths.filter((_, i) => i % stride === 0);
+
+  // The axis fits the paths on screen. A runaway path may leave through
+  // the top, so that it cannot flatten all the others.
+  const all = drawn.flat().sort((a, b) => a - b);
+  const high = Math.min(all[all.length - 1], percentile(all, 95) * 1.6);
+  const step = roundStep((high - all[0]) / 3 || high / 3 || 1);
+  const floor = Math.floor(all[0] / step) * step;
+  const ceiling = Math.max(high, floor + step);
+  const left = formatNumber(ceiling).length * 5.6 + 8; // room for the amounts
+  const stepX = years > 1 ? (width - left) / (years - 1) : width - left;
+  const toX = (i) => left + i * stepX;
+  const toY = (value) => baseline - ((value - floor) / (ceiling - floor)) * (baseline - top);
+
+  const pointsFor = (path) =>
+    path.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+  const fan = drawn.map((path) => `<polyline class="sim__path" points="${pointsFor(path)}"/>`).join("");
+
+  let grid = "";
+  for (let v = floor; v <= ceiling + step * 0.01; v += step) {
+    grid += `<line class="sim__baseline" x1="${left}" y1="${toY(v).toFixed(1)}" x2="${width}" y2="${toY(v).toFixed(1)}"/>
+      <text class="sim__axis" x="${left - 8}" y="${(toY(v) + 3).toFixed(1)}" text-anchor="end">${formatNumber(v)}</text>`;
   }
 
   // Highlight a real path: the one whose present value is the median.
@@ -147,18 +159,18 @@ function simChartMarkup(paths, values, years) {
   const medianPath = paths[ranked[Math.floor(ranked.length / 2)].index];
 
   const axis = Array.from({ length: years }, (_, i) => {
-    const x = Math.min(Math.max(i * stepX, 8), width - 8);
+    const x = Math.min(toX(i), width - 8);
     return `<text class="sim__axis" x="${x.toFixed(1)}" y="${height - 4}"
              text-anchor="middle">${i + 1}</text>`;
   }).join("");
 
   return `
-    <clipPath id="sim-clip"><rect x="0" y="0" width="${width}" height="${baseline}"/></clipPath>
+    <clipPath id="sim-clip"><rect x="0" y="0" width="${width}" height="${height}"/></clipPath>
+    ${grid}
     <g clip-path="url(#sim-clip)">
       ${fan}
       <polyline class="sim__median" points="${pointsFor(medianPath)}"/>
     </g>
-    <line class="sim__baseline" x1="0" y1="${baseline}" x2="${width}" y2="${baseline}"/>
     ${axis}`;
 }
 
@@ -219,7 +231,11 @@ function initModel() {
 
     // Simulated view.
     const { paths, values } = simulateDcf(assumptions, volatility, runs, seed);
-    simChart.innerHTML = simChartMarkup(paths, values, assumptions.years);
+    // On a phone the drawing is as wide as the screen, so its labels
+    // are not shrunk until nobody can read them.
+    const width = Math.min(640, simChart.clientWidth || 640);
+    simChart.setAttribute("viewBox", `0 0 ${width} 190`);
+    simChart.innerHTML = simChartMarkup(paths, values, assumptions.years, width);
 
     const sorted = values.slice().sort((a, b) => a - b);
     outputs.p10.textContent = inKroner(percentile(sorted, 10));
@@ -250,6 +266,7 @@ function initModel() {
   }
 
   document.addEventListener("langchange", render);
+  window.addEventListener("resize", update);
   render();
 }
 
