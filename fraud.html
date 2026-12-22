@@ -40,8 +40,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
-<link rel="stylesheet" href="fraud.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="fraud.css?v=25">
 </head>
 <body>
 
@@ -75,69 +75,103 @@
     </div>
     <ul class="site-nav__list">
       <li><a class="site-nav__link" href="index.html">CV</a></li>
-      <li><a class="site-nav__link" href="finance.html">Finance</a></li>
-      <li><a class="site-nav__link" href="osint.html">OSINT</a></li>
-      <li><a class="site-nav__link is-active" href="fraud.html" aria-current="page">Fraud lab</a></li>
+      <li><a class="site-nav__link" href="projects.html">Projects</a></li>
       <li><a class="site-nav__link" href="skills.html">Skills</a></li>
+      <li><a class="site-nav__link" href="models.html">Live models</a></li>
+      <li><a class="site-nav__link is-active" href="fraud.html" aria-current="page">Fraud lab</a></li>
     </ul>
   </nav>
 
   <main class="lab" id="main">
 
     <header class="lab__head">
-      <h1 class="lab__title">Follow the money, then check the story</h1>
-      <p class="lab__lede">
-        A month of payments between 81 invented accounts. Some of them are
-        laundering. Four simple rules look for the pattern, and open sources
-        decide whether the suspicion holds. Everything here is synthetic, so
-        the right answer is known and the rules can be graded.
-      </p>
+      <h1 class="lab__title"><span class="en" lang="en">Follow the money, then check the story</span><span class="da" lang="da">Følg pengene, og tjek så historien</span></h1>
+      <p class="lab__lede en" lang="en">Money laundering makes criminal money look ordinary. Here is a month of payments between 81 invented accounts, and some of them are laundering. Four simple rules look for the pattern. Open sources, meaning public records, news and photos, then make the suspicion stronger or weaker.</p>
+        <p class="lab__lede da" lang="da">Hvidvask får kriminelle penge til at se almindelige ud. Her er en måneds betalinger mellem 81 opdigtede konti, og nogle af dem hvidvasker. Fire enkle regler leder efter mønsteret. Åbne kilder, altså offentlige registre, nyheder og billeder, gør derefter mistanken stærkere eller svagere.</p>
+      <p class="lab__note en" lang="en">All data is synthetic. That is what makes it possible to know the right answer and grade the rules.</p>
+        <p class="lab__note da" lang="da">Alle data er syntetiske. Det er dét, der gør det muligt at kende facit og bedømme reglerne.</p>
     </header>
 
-    <section class="stage" aria-label="Payment network">
+    <section class="stage" aria-labelledby="queue-title">
       <div class="stage__net">
-        <canvas id="net" role="img" aria-describedby="net-text"></canvas>
-        <p class="visually-hidden" id="net-text" aria-live="polite"></p>
+        <canvas id="net" role="img" aria-labelledby="net-text"></canvas>
+        <p class="visually-hidden" id="net-text"></p>
         <ul class="key">
-          <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="3" class="key__private"/></svg>Private account</li>
-          <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" class="key__business"/></svg>Business account</li>
-          <li><svg viewBox="0 0 14 14"><path d="M7 1 13 7 7 13 1 7Z" class="key__flag"/></svg>Flagged for review</li>
-          <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2" class="key__money"/></svg>Payment on its way</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" class="key__private"/></svg><span class="en" lang="en">Private account</span><span class="da" lang="da">Privat konto</span></li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" class="key__business"/></svg><span class="en" lang="en">Business account</span><span class="da" lang="da">Erhvervskonto</span></li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 13 7 7 13 1 7Z" class="key__flag"/></svg><span class="en" lang="en">Flagged for review</span><span class="da" lang="da">Markeret til gennemgang</span></li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.6" class="key__money"/></svg><span class="en" lang="en">Payment on its way</span><span class="da" lang="da">Betaling på vej</span></li>
         </ul>
         <div class="tape">
-          <button class="tape__play" id="play" type="button">Play</button>
+          <button class="tape__play" id="play" type="button"></button>
           <div class="tape__track">
             <svg id="tape" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <input type="range" id="scrub" min="0" max="720" step="1" aria-label="Day of the month">
+            <input type="range" id="scrub" min="0" max="720" step="1">
           </div>
           <output class="tape__day mono" id="day"></output>
-          <button class="tape__seed" id="reseed" type="button">New month</button>
+          <button id="pace" type="button"></button>
+          <button id="reseed" type="button"><span class="en" lang="en">New month</span><span class="da" lang="da">Ny måned</span></button>
         </div>
       </div>
 
-      <aside class="queue" aria-label="Alerts">
+      <aside class="queue">
         <h2 class="queue__title" id="queue-title"></h2>
+        <p class="queue__hint" id="queue-hint"></p>
         <ol class="queue__list" id="queue"></ol>
       </aside>
     </section>
 
-    <section class="grade" aria-label="How well the rules did">
-      <label class="grade__dial">
-        <span>Flag an account when its score is at least <output class="mono" id="cut-out"></output></span>
-        <input type="range" id="cut" min="0.3" max="0.9" step="0.05" value="0.5">
-      </label>
-      <dl class="grade__facts" id="grade"></dl>
+    <section class="verdict" id="verdict" aria-live="polite" hidden></section>
+    <section class="case" id="case"></section>
+
+    <section class="part" aria-labelledby="grade-title">
+      <h2 class="part__title" id="grade-title"><span class="en" lang="en">How well did the rules do?</span><span class="da" lang="da">Hvor gode var reglerne?</span></h2>
+      <div class="grade">
+        <label class="grade__dial">
+          <span><span class="en" lang="en">Flag an account when its score is at least</span><span class="da" lang="da">Markér en konto, når dens score er mindst</span> <output class="mono" id="cut-out"></output></span>
+          <input type="range" id="cut" min="0.3" max="0.9" step="0.05" value="0.5">
+        </label>
+        <dl class="grade__facts" id="grade"></dl>
+      </div>
     </section>
 
-    <section class="case" id="case" aria-live="polite"></section>
+    <section class="part rare" aria-labelledby="rare-title">
+      <div>
+        <h2 class="part__title" id="rare-title"><span class="en" lang="en">Why most alerts are still wrong</span><span class="da" lang="da">Hvorfor de fleste alarmer alligevel er forkerte</span></h2>
+        <p class="en" lang="en">In this month about one account in six is laundering, so a flag is often right. Real launderers are far rarer. Make them rarer here and watch what happens to 100 alerts, with exactly the same rules.</p>
+        <p class="da" lang="da">I denne måned hvidvasker cirka hver sjette konto, så en alarm er ofte rigtig. Rigtige hvidvaskere er langt sjældnere. Gør dem sjældnere her, og se hvad der sker med 100 alarmer, med præcis de samme regler.</p>
+        <label class="grade__dial">
+          <span><span class="en" lang="en">One launderer for every</span><span class="da" lang="da">Én hvidvasker for hver</span> <output class="mono" id="rare-out"></output> <span class="en" lang="en">accounts</span><span class="da" lang="da">konti</span></span>
+          <input type="range" id="rare" min="0" max="7" step="1" value="4">
+        </label>
+        <p class="rare__sum" id="rare-sum" aria-live="polite"></p>
+      </div>
+      <div class="rare__grid" id="rare-grid" role="img"></div>
+    </section>
+
+    <section class="part" aria-labelledby="rules-title">
+      <h2 class="part__title" id="rules-title"><span class="en" lang="en">The four rules, and where they fail</span><span class="da" lang="da">De fire regler, og hvor de fejler</span></h2>
+      <div class="rules" id="rules"></div>
+      <div class="limits">
+        <p class="en" lang="en">I wrote both the patterns and the rules, so these results are better than real life would allow. Money that came home is always caught mostly because the rule searches exactly the range the pattern was planted in. A real launderer reads the rules too, and changes behaviour. The weights in the case files are my own assumptions, not measured values.</p>
+        <p class="da" lang="da">Jeg har skrevet både mønstrene og reglerne, så resultaterne er bedre, end virkeligheden ville tillade. Penge, der kom hjem, bliver altid fanget, mest fordi reglen søger i præcis det interval, mønsteret er plantet i. En rigtig hvidvasker kender også reglerne og ændrer adfærd. Vægtene i sagerne er mine egne antagelser, ikke målte værdier.</p>
+        <p class="en" lang="en">The rules never see the answer. They are given payments and nothing else, and a test checks that.</p>
+        <p class="da" lang="da">Reglerne ser aldrig facit. De får betalingerne og intet andet, og det kontrollerer en test.</p>
+      </div>
+    </section>
+
+    <footer class="cv-footer">
+      <p><span class="en" lang="en">Made with</span><span class="da" lang="da">Lavet med</span> <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>. <span class="en" lang="en">Last updated</span><span class="da" lang="da">Sidst opdateret</span> <span class="mono" id="last-updated"></span>.</p>
+    </footer>
 
   </main>
 
 </div>
 
-<script src="script.js?v=24"></script>
-<script src="fraud-engine.js?v=24"></script>
-<script src="fraud-rates.js?v=24"></script>
-<script src="fraud.js?v=24"></script>
+<script src="site.js?v=25"></script>
+<script src="fraud-engine.js?v=25"></script>
+<script src="fraud-rates.js?v=25"></script>
+<script src="fraud-content.js?v=25"></script>
+<script src="fraud.js?v=25"></script>
 </body>
 </html>
