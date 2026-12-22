@@ -259,6 +259,51 @@ html[data-lang="da"] .en{ display: none !important; }
   max-width: 62ch;
 }
 
+/* ---------- Wide pages: finance, OSINT, fraud lab ---------- */
+/* Finance is green, open sources are violet, and in the fraud lab they
+   meet. Red is reserved for "flagged for review", which always has a
+   diamond shape too, so nothing depends on telling red from green. */
+:root{
+  --finance: #0B7A5E;
+  --osint: #5A4FC0;
+  --osint-wash: rgba(90, 79, 192, 0.07);
+  --flag: #C8452A;
+  --flag-wash: rgba(200, 69, 42, 0.07);
+}
+:root[data-theme="dark"]{
+  --finance: #2F9A7E;
+  --osint: #7F87E0;
+  --osint-wash: rgba(127, 135, 224, 0.13);
+  --flag: #D9603F;
+  --flag-wash: rgba(217, 96, 63, 0.13);
+}
+
+.lab{ max-width: 1240px; margin: 0 auto; padding: 60px 40px 72px; width: 100%; }
+.lab__title{
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04;
+  letter-spacing: -0.022em; margin: 0 0 16px; text-wrap: balance;
+}
+.lab__note{ margin: 10px 0 0; max-width: 68ch; color: var(--ink-soft); font-size: 0.93rem; }
+.lab__lede{ margin: 0; max-width: 68ch; color: var(--ink-soft); font-size: 1.04rem; }
+
+.part{ margin-top: 60px; padding-top: 34px; border-top: 1px solid var(--line); }
+.part__title{ font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.14; margin: 0 0 14px; text-wrap: balance; }
+.part p{ color: var(--ink-soft); }
+.part p strong{ color: var(--ink); }
+.part__lede{ margin: 0; max-width: 68ch; }
+.btn{
+  display: inline-block; font: 500 0.88rem/1.4 var(--font-body); color: var(--ink); background: none;
+  border: 1px solid var(--ink-soft); border-radius: var(--radius);
+  padding: 7px 14px; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.btn:hover{ background: var(--ink); color: var(--paper); }
+.btn:focus-visible, .visually-hidden:focus-visible + .btn{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn[hidden]{ display: none; }
+.btn.mono{ font-family: var(--font-mono); font-weight: 400; }
+.lab-osint{ --accent: var(--osint); --accent-wash: var(--osint-wash); }
+@media (max-width: 620px){ .lab{ padding: 48px 20px 56px; } }
+
 /* ---------- Letterhead ---------- */
 .cv-header{
   display: flex;
@@ -941,7 +986,7 @@ html[data-lang="da"] .en{ display: none !important; }
   *{ transition: none !important; animation: none !important; }
 
   body{ background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  .cv{ max-width: none; padding: 0; }
+  .cv, .lab{ max-width: none; padding: 0; }
 
   /* Screen-only affordances. Sliders are inert on paper, but the
      charts and the numbers they produced still say something, so

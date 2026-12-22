@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT | Anders Brovang Agergaard</title>
+<meta name="description" content="Trace a news story to its origin, test keyword matching, and read what a photo says about itself.">
+<link rel="canonical" href="https://andersbrovang.github.io/osint.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="OSINT | Anders Brovang Agergaard">
+<meta property="og:description" content="Trace a news story to its origin, test keyword matching, and read what a photo says about itself.">
+<meta property="og:url" content="https://andersbrovang.github.io/osint.html">
+<meta property="og:image" content="https://andersbrovang.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OSINT | Anders Brovang Agergaard">
+<meta name="twitter:description" content="Trace a news story to its origin, test keyword matching, and read what a photo says about itself.">
+<meta name="twitter:image" content="https://andersbrovang.github.io/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F6F5C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='600' text-anchor='middle' fill='%23F7F7F5'%3EA%3C/text%3E%3C/svg%3E">
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+      if (localStorage.getItem("nav") === "collapsed") {
+        root.classList.add("nav-collapsed");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="osint.css?v=26">
+</head>
+<body class="lab-osint">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="utility">
+  <button id="print-cv" class="util-btn" aria-label="Print or save this page as PDF">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  </button>
+  <button id="theme-toggle" class="util-btn theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</div>
+
+<div class="layout">
+
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="site-nav__top">
+      <a class="site-nav__brand" href="index.html">
+        <span class="site-nav__mark" aria-hidden="true">A</span>
+        <span class="site-nav__name">Anders Brovang<br>Agergaard</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-expanded="true" aria-controls="site-nav"
+              aria-label="Collapse navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="site-nav__list">
+      <li><a class="site-nav__link" href="index.html">CV</a></li>
+      <li><a class="site-nav__link" href="projects.html">Projects</a></li>
+      <li><a class="site-nav__link" href="skills.html">Skills</a></li>
+      <li><a class="site-nav__link" href="models.html">Live models</a></li>
+      <li><a class="site-nav__link is-active" href="osint.html" aria-current="page">OSINT</a></li>
+      <li><a class="site-nav__link" href="fraud.html">Fraud lab</a></li>
+    </ul>
+  </nav>
+
+  <main class="lab" id="main">
+
+    <header class="lab__head">
+      <h1 class="lab__title"><span class="en" lang="en">Five articles can be one source</span><span class="da" lang="da">Fem artikler kan være én kilde</span></h1>
+      <p class="lab__lede en" lang="en">Open-source intelligence, OSINT for short, means answering a question from public sources. Finding information is the easy part. The work is knowing where it came from and how far to trust it.</p>
+      <p class="lab__lede da" lang="da">Open-source intelligence, forkortet OSINT, betyder at besvare et spørgsmål ud fra åbne kilder. At finde information er den lette del. Arbejdet er at vide, hvor den kom fra, og hvor meget man kan stole på den.</p>
+    </header>
+
+    <section class="trace" aria-labelledby="trace-count">
+      <div class="trace__head">
+        <p class="trace__count" id="trace-count" aria-live="polite"></p>
+        <button type="button" class="btn" id="trace-all"></button>
+      </div>
+      <div class="trace__field" id="trace-field">
+        <ol class="trace__list" id="trace-list"></ol>
+        <svg class="trace__lines" id="trace-lines" aria-hidden="true"></svg>
+        <div class="trace__origin" id="trace-origin"><strong>Example Agency</strong><span class="en" lang="en">One reporter, one phone call</span><span class="da" lang="da">Én journalist, ét telefonopkald</span></div>
+      </div>
+      <p class="trace__note en" lang="en">The story and the papers are invented. <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> does not detect this yet: it would list all five, and its README says so.</p>
+      <p class="trace__note da" lang="da">Historien og aviserne er opdigtede. <a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> opdager ikke det her endnu: den ville vise alle fem, og det står i dens README.</p>
+    </section>
+
+    <section class="part" aria-labelledby="match-title">
+      <h2 class="part__title" id="match-title"><span class="en" lang="en">The words decide what you see</span><span class="da" lang="da">Ordene afgør, hvad du ser</span></h2>
+      <p class="part__lede en" lang="en">The question: which changes in sanctions could affect companies? Type a keyword and see which invented headlines it finds. An asterisk stands for any extra letters, which Danish needs because it joins and bends words.</p>
+      <p class="part__lede da" lang="da">Spørgsmålet: hvilke ændringer i sanktioner kan påvirke virksomheder? Skriv et søgeord, og se hvilke opdigtede overskrifter det finder. En stjerne står for vilkårlige ekstra bogstaver, og det har dansk brug for, fordi ord sættes sammen og bøjes.</p>
+      <div class="match">
+        <div>
+          <label class="match__label" for="keyword"><span class="en" lang="en">Keywords, separated by commas</span><span class="da" lang="da">Søgeord, adskilt af komma</span></label>
+          <input class="match__input mono" id="keyword" type="text" value="sanktion*" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="match__try" id="match-try"></div>
+          <dl class="match__score" id="match-score" aria-live="polite"></dl>
+          <p class="match__note en" lang="en">This is the matching from newsmon, rewritten in JavaScript and tested against the Python original.</p>
+      <p class="match__note da" lang="da">Det er søgningen fra newsmon, omskrevet til JavaScript og testet mod den oprindelige Python.</p>
+        </div>
+        <ul class="match__list" id="match-list"></ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="photo-title">
+      <h2 class="part__title" id="photo-title"><span class="en" lang="en">What a photo says about itself</span><span class="da" lang="da">Hvad et foto siger om sig selv</span></h2>
+      <p class="part__lede en" lang="en">Cameras hide notes inside the picture file: when it was taken, with what, and sometimes where. This is called EXIF metadata. A company posts the picture below as “our new warehouse, June 2026”.</p>
+      <p class="part__lede da" lang="da">Kameraer gemmer noter inde i billedfilen: hvornår det er taget, med hvad, og nogle gange hvor. Det kaldes EXIF-metadata. En virksomhed lægger billedet herunder op som “vores nye lager, juni 2026”.</p>
+      <div class="photo">
+        <div class="photo__side">
+          <div class="photo__drop" id="photo-drop"><img id="photo-img" src="warehouse.jpg" width="1200" height="780" alt=""></div>
+          <div class="photo__do">
+            <label class="btn" for="photo-file"><span class="en" lang="en">Try your own photo</span><span class="da" lang="da">Prøv dit eget foto</span></label>
+            <input class="visually-hidden" type="file" id="photo-file" accept="image/jpeg">
+            <button type="button" class="btn" id="photo-clean"><span class="en" lang="en">Save a copy without metadata</span><span class="da" lang="da">Gem en kopi uden metadata</span></button>
+            <button type="button" class="btn" id="photo-reset" hidden><span class="en" lang="en">Back to the example</span><span class="da" lang="da">Tilbage til eksemplet</span></button>
+          </div>
+          <p class="photo__private en" lang="en">The photo is read in your browser and never uploaded.</p>
+      <p class="photo__private da" lang="da">Fotoet bliver læst i din browser og aldrig uploadet.</p>
+        </div>
+        <div id="photo-facts" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="grid-title">
+      <h2 class="part__title" id="grid-title"><span class="en" lang="en">Rate the source and the claim separately</span><span class="da" lang="da">Bedøm kilden og påstanden hver for sig</span></h2>
+      <p class="part__lede en" lang="en">The Admiralty system gives the source a letter and the claim a number. They answer different questions: a reliable source can be wrong, and an unreliable one can be right. Choose a cell.</p>
+      <p class="part__lede da" lang="da">Admiralty-systemet giver kilden et bogstav og påstanden et tal. De svarer på hver sit spørgsmål: en pålidelig kilde kan tage fejl, og en upålidelig kan have ret. Vælg et felt.</p>
+      <div class="admiralty">
+        <div class="admiralty__scroll"><table class="admiralty__grid" id="admiralty"></table></div>
+        <div class="admiralty__note" id="admiralty-note" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="tool-title">
+      <h2 class="part__title" id="tool-title"><span class="en" lang="en">The tool I built for it</span><span class="da" lang="da">Værktøjet, jeg byggede til det</span></h2>
+      <p class="part__lede en" lang="en"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> is a command line tool in Python. It follows written questions across public news feeds and writes a digest where every item can be traced. A keyword added today also searches last week, because articles are matched when the digest is written.</p>
+      <p class="part__lede da" lang="da"><a href="https://github.com/AndersBrovang/newsmon" target="_blank" rel="noopener">newsmon</a> er et kommandolinjeværktøj i Python. Det følger nedskrevne spørgsmål på tværs af offentlige nyhedsfeeds og skriver et overblik, hvor alt kan spores. Et søgeord, der tilføjes i dag, søger også i sidste uge, fordi artiklerne først sorteres, når overblikket skrives.</p>
+      <ol class="flow"><li><strong><span class="en" lang="en">Question</span><span class="da" lang="da">Spørgsmål</span></strong><span class="en" lang="en">Write down what you want to know. Every source must serve a question.</span><span class="da" lang="da">Skriv ned, hvad du vil vide. Hver kilde skal tjene et spørgsmål.</span></li><li><strong><span class="en" lang="en">Fetch</span><span class="da" lang="da">Hent</span></strong><span class="en" lang="en">Download feeds, identify yourself and respect robots.txt, the file where a site says what robots may read.</span><span class="da" lang="da">Hent feeds, sig hvem du er, og respektér robots.txt, filen hvor et websted siger, hvad robotter må læse.</span></li><li><strong><span class="en" lang="en">Parse</span><span class="da" lang="da">Udtræk</span></strong><span class="en" lang="en">Pull out title, link, date and a short snippet.</span><span class="da" lang="da">Træk titel, link, dato og et kort uddrag ud.</span></li><li><strong><span class="en" lang="en">Store</span><span class="da" lang="da">Gem</span></strong><span class="en" lang="en">Save each article once in an SQLite database.</span><span class="da" lang="da">Gem hver artikel én gang i en SQLite-database.</span></li><li><strong><span class="en" lang="en">Match</span><span class="da" lang="da">Match</span></strong><span class="en" lang="en">Look for the keywords of each topic.</span><span class="da" lang="da">Led efter hvert emnes søgeord.</span></li><li><strong><span class="en" lang="en">Digest</span><span class="da" lang="da">Overblik</span></strong><span class="en" lang="en">Write what was found, where, and which sources were silent.</span><span class="da" lang="da">Skriv, hvad der blev fundet, hvor, og hvilke kilder der var tavse.</span></li></ol>
+      <div class="sources">
+        <div>
+          <h3><span class="en" lang="en">The sources, and why</span><span class="da" lang="da">Kilderne, og hvorfor</span></h3>
+          <table class="sources__table"><tbody><tr><th scope="row">DR</th><td class="mono">B</td><td><span class="en" lang="en">Danish public service news. Headlines only, so a story is missed if the headline does not name the topic.</span><span class="da" lang="da">Danske public service-nyheder. Kun overskrifter, så en historie overses, hvis overskriften ikke nævner emnet.</span></td></tr><tr><th scope="row">BBC World, BBC Business</th><td class="mono">B</td><td><span class="en" lang="en">The view from outside Denmark. Two feeds from one publisher count as one source.</span><span class="da" lang="da">Blikket udefra. To feeds fra samme udgiver tæller som én kilde.</span></td></tr><tr><th scope="row">SAMSIK</th><td class="mono">B</td><td><span class="en" lang="en">The Danish authority for civil protection and cyber security. Knows its field, but has an interest in the threat being taken seriously.</span><span class="da" lang="da">Styrelsen for Samfundssikkerhed. Kender sit område, men har en interesse i, at truslen bliver taget alvorligt.</span></td></tr></tbody></table>
+          <p class="en" lang="en">None of them gets an A, because all of them make mistakes. The ratings are my own, with outside checks where they exist.</p>
+      <p class="da" lang="da">Ingen af dem får A, for de laver alle fejl. Vurderingerne er mine egne, med eksterne tjek hvor de findes.</p>
+        </div>
+        <div>
+          <h3><span class="en" lang="en">What it does not do</span><span class="da" lang="da">Hvad det ikke gør</span></h3>
+          <ul class="plain">
+            <li><span class="en" lang="en">It reports that something was published, not that it is true.</span><span class="da" lang="da">Det viser, at noget er udgivet, ikke at det er sandt.</span></li>
+            <li><span class="en" lang="en">A story described in other words is missed.</span><span class="da" lang="da">En historie beskrevet med andre ord bliver overset.</span></li>
+            <li><span class="en" lang="en">It has no specialist Danish source on cyber security, and none from the other Baltic Sea countries.</span><span class="da" lang="da">Det har ingen dansk fagkilde om cybersikkerhed og ingen fra de andre lande ved Østersøen.</span></li>
+            <li><span class="en" lang="en">It reads public feeds only: no logins, no paywalls, no full articles.</span><span class="da" lang="da">Det læser kun offentlige feeds: ingen logins, ingen betalingsmure, ingen hele artikler.</span></li>
+            <li><span class="en" lang="en">It is not for looking up private people. It follows events and organisations, and old articles are deleted.</span><span class="da" lang="da">Det er ikke til at slå privatpersoner op. Det følger begivenheder og organisationer, og gamle artikler slettes.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="onward en" lang="en">Evidence like this decides cases in the <a href="fraud.html">fraud lab</a>, where the warehouse photo turns up again.</p>
+      <p class="onward da" lang="da">Beviser som disse afgør sager i <a href="fraud.html">Fraud lab</a>, hvor lagerfotoet dukker op igen.</p>
+    </section>
+
+    <footer class="cv-footer">
+      <p><span class="en" lang="en">Made with</span><span class="da" lang="da">Lavet med</span> <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>. <span class="en" lang="en">Last updated</span><span class="da" lang="da">Sidst opdateret</span> <span class="mono" id="last-updated"></span>.</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="site.js?v=26"></script>
+<script src="osint-match.js?v=26"></script>
+<script src="osint-exif.js?v=26"></script>
+<script src="osint-content.js?v=26"></script>
+<script src="osint.js?v=26"></script>
+</body>
+</html>
